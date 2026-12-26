@@ -3263,6 +3263,10 @@ footer.ft2{background:linear-gradient(180deg,#12283F 0%,#0C1D2F 100%);border-top
 .dw-flip{position:absolute;inset:0;transition:transform .9s cubic-bezier(.4,.15,.2,1);transform-style:preserve-3d}
 .dw-card.flip .dw-flip{transform:rotateY(180deg)}
 @media (hover:hover){.dw-card:hover .dw-flip{transform:rotateY(180deg)}}
+.dw-card{transition:transform .45s cubic-bezier(.25,.46,.45,.94)}
+.dw-f,.dw-b{box-shadow:0 8px 28px rgba(14,26,41,.16);transition:box-shadow .45s}
+@media (hover:hover){.dw-card:hover{transform:translateY(-10px) scale(1.035);z-index:3}.dw-card:hover .dw-f,.dw-card:hover .dw-b{box-shadow:0 28px 60px rgba(14,26,41,.34),0 8px 24px rgba(14,26,41,.2)}}
+@media (prefers-reduced-motion:reduce){.dw-card,.dw-card:hover{transform:none}}
 .dw-card:focus-visible .dw-flip{transform:rotateY(180deg)}
 .dw-f,.dw-b{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .dw-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -3987,7 +3991,7 @@ window.WE_PAGES=function(){return Array.prototype.map.call(document.querySelecto
       </div>
       <div class="dw-card dw-c3" tabindex="0" role="button" aria-label="24 by 7 Concierge">
         <div class="dw-flip">
-          <div class="dw-f"><img src="assets/663b7dd1abe5-73k.webp" alt="" style="object-position:50% 42%" loading="lazy" decoding="async"><h3 class="dw-ft" data-wm="1">24 &times; 7 Concierge</h3></div>
+          <div class="dw-f"><img src="assets/concierge-24x7.webp" alt="" style="object-position:50% 45%" loading="lazy" decoding="async"><h3 class="dw-ft" data-wm="1">24 &times; 7 Concierge</h3></div>
           <div class="dw-b"><h3 class="dw-bt" data-wm="1">24 &times; 7 Concierge</h3><p class="dw-bd" data-wm="1">A real person, not a chatbot, available around the clock &mdash; before your journey, during it, and long after you return home.</p></div>
         </div>
       </div>
