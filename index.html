@@ -2868,6 +2868,23 @@ html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
   .mu-page .mu-ban{height:min(72vh,48vw)!important}
 }
 </style>
+<style>/* v79: phones — larger cards, logo, menu icon (text sizes are scaled by the script at the end of the page) */
+@media (hover:none) and (pointer:coarse){
+  #cRow1>div,#cRow2>div,#cRow3>div{width:440px!important;height:590px!important;border-radius:24px!important}
+  #cRow1,#cRow2,#cRow3{gap:18px!important}
+  .nav{height:116px!important;padding:0 40px!important}
+  .nav-logo{gap:16px!important}
+  .nav-logo img{height:64px!important}
+  .nav-dropdown{top:116px!important;width:520px!important;padding:28px 0 26px!important}
+  .nav-dropdown a,.nav-dropdown button{padding:16px 48px!important}
+  .nav-dropdown-rule{margin:14px 48px!important}
+  .nav-dropdown-contact{padding:14px 48px 0!important}
+  .hamburger{padding:16px!important;gap:12px!important}
+  .hamburger span{width:56px!important;height:5px!important}
+  .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(12px,12px)!important}
+  .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(12px,-12px)!important}
+}
+</style>
 </head>
 <body>
 <script>/* ════ PAYMENTS — Razorpay Payment Pages ═════════════════════════════════════════════
@@ -5943,6 +5960,34 @@ window.akJourney=function(pid,n){
       .catch(fail);
     return false;
   };
+})();
+</script>
+<script>/* v79: on phones the page is a scaled-down desktop layout, so bump every piece of text up to a readable size */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:none) and (pointer:coarse)').matches) return;
+  var PTS=[[0,0],[8,24],[10,26],[12,28],[14,30],[18,33],[22,36],[26,40],[34,46],[45,58],[62,76],[90,102]];
+  function map(s){ if(s<=0) return s; for(var i=1;i<PTS.length;i++){ if(s<=PTS[i][0]){ var a=PTS[i-1],b=PTS[i]; return a[1]+(b[1]-a[1])*(s-a[0])/(b[0]-a[0]); } } return s*1.13; }
+  var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,IMG:1,VIDEO:1,SOURCE:1,PATH:1,SVG:1,BR:1,HR:1,IFRAME:1,CANVAS:1};
+  function hasText(el){ for(var c=el.firstChild;c;c=c.nextSibling){ if(c.nodeType===3&&c.nodeValue.trim()) return true; } return false; }
+  function run(root){
+    var list=[], all=[]; if(root.nodeType===1){ all.push(root); }
+    if(root.querySelectorAll){ var q=root.querySelectorAll('*'); for(var i=0;i<q.length;i++) all.push(q[i]); }
+    for(var j=0;j<all.length;j++){ var el=all[j];
+      if(SKIP[el.tagName.toUpperCase()]||el.getAttribute('data-wm')) continue;
+      var t=el.tagName; if(!(hasText(el)||t==='INPUT'||t==='TEXTAREA'||t==='SELECT')) continue;
+      var cs=getComputedStyle(el); var fs=parseFloat(cs.fontSize); if(!fs) continue;
+      list.push([el,fs,parseFloat(cs.letterSpacing)||0]); }
+    for(var k=0;k<list.length;k++){ var e=list[k][0],f=list[k][1],l=list[k][2],o=map(f),cap=1.6; if(e.closest&&e.closest('.mu-page')){ o=f<=12?Math.max(f,17):f*1.18; cap=1.15; }
+      if(e.classList&&e.classList.contains('nav-logo-text')) o=52; e.style.setProperty('font-size',o.toFixed(1)+'px','important');
+      if(l>0) e.style.setProperty('letter-spacing',(l*Math.min(o/f,cap)).toFixed(2)+'px','important');
+      e.setAttribute('data-wm','1'); }
+  }
+  function go(){ run(document.body); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+  window.addEventListener('load',function(){ setTimeout(go,300); setTimeout(go,2500); });
+  var pend=[],tm=null;
+  new MutationObserver(function(ms){ ms.forEach(function(m){ for(var i=0;i<m.addedNodes.length;i++){ if(m.addedNodes[i].nodeType===1) pend.push(m.addedNodes[i]); } });
+    if(pend.length&&!tm) tm=setTimeout(function(){ var n=pend; pend=[]; tm=null; n.forEach(function(x){ run(x); }); },80); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
