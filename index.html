@@ -3116,6 +3116,18 @@ footer.ft2{background:linear-gradient(180deg,#12283F 0%,#0C1D2F 100%);border-top
   .wc .wp-err{font-size:26px;margin-top:12px}
 }
 </style>
+<style>/* v95: phone number to the left of the menu button */
+.nav-right{display:flex;align-items:center;gap:22px}
+.nav-tel{display:inline-flex;align-items:center;gap:9px;font-family:'Tenor Sans','Gill Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;letter-spacing:.12em;color:#fff;text-decoration:none;white-space:nowrap;transition:color .3s,opacity .2s}
+.nav-tel svg{width:15px;height:15px;flex:none}
+.nav-tel:hover{opacity:.75}
+.nav.scrolled .nav-tel{color:#162C44!important}
+@media (hover:none) and (pointer:coarse){
+  .nav-right{gap:24px}
+  .nav-tel{font-size:33px!important;gap:14px;letter-spacing:.06em}
+  .nav-tel svg{width:30px;height:30px}
+}
+</style>
 </head>
 <body>
 <script>/* ════ PAYMENTS — Razorpay Payment Pages ═════════════════════════════════════════════
@@ -3566,9 +3578,12 @@ window.WE_PAGES=function(){return Array.prototype.map.call(document.querySelecto
     <img src="assets/e1509b2451f0-12k.png" data-wn="m_2d8141039c.png" data-wk="w18" alt="WanderEase">
     <span class="nav-logo-text">WanderEase</span>
   </a>
-  <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-right">
+    <a class="nav-tel" href="tel:+919515855855" aria-label="Call WanderEase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z" fill="currentColor"/></svg><span>+91 9515 855 855</span></a>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </div>
 
 
