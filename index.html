@@ -3309,6 +3309,23 @@ footer.ft2{background:linear-gradient(180deg,#12283F 0%,#0C1D2F 100%);border-top
   .dw-also b{font-size:42px!important}
   .dw-also span{font-size:29px!important;margin-top:14px}
 }
+
+/* v106: services list replaces the heading block */
+.dw-text{align-self:stretch;display:flex;align-items:center;padding:0 clamp(0px,2vw,40px) 22px 0}
+.dw-also{display:block;width:100%;max-width:none;margin:0;border-top:1px solid rgba(184,148,90,.6)}
+.dw-also a,.dw-also a+a{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) auto;align-items:baseline;gap:18px;padding:clamp(20px,2.2vw,30px) 4px;border-left:0;border-bottom:1px solid rgba(184,148,90,.6)}
+.dw-also b{font-size:clamp(26px,2.4vw,36px);line-height:1.05;white-space:nowrap}
+.dw-also span{margin:0;font-size:clamp(15px,1.2vw,18px);color:#5c6b7d}
+.dw-also i{font-style:normal;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;color:#B8945A;transition:transform .3s}
+.dw-also a:hover i{transform:translateX(6px)}
+@media (hover:none) and (pointer:coarse){
+  .dw-text{padding:0 0 40px}
+  .dw-also{margin:0}
+  .dw-also a,.dw-also a+a{grid-template-columns:1fr auto;gap:10px 20px;padding:46px 6px}
+  .dw-also b{font-size:70px!important}
+  .dw-also span{grid-column:1;font-size:34px!important;margin:0}
+  .dw-also i{grid-column:2;grid-row:1/3;align-self:center;font-size:52px!important}
+}
 </style>
 <style>/* v99: journey planner — a full white, one-question-at-a-time sheet (different from the consultation popup) */
 .pm{position:fixed;inset:0;z-index:10060;background:#fff;color:#162C44;display:flex;flex-direction:column;font-family:'Tenor Sans','Gill Sans',Arial,sans-serif;opacity:0;transition:opacity .45s ease}
@@ -3995,14 +4012,11 @@ window.WE_PAGES=function(){return Array.prototype.map.call(document.querySelecto
   <div class="dw-in">
     <div class="dw-grid">
       <div class="dw-text reveal">
-        <h2 data-wm="1">Everything handled. <em data-wm="1">Nothing missed.</em></h2>
-        <p data-wm="1">WanderEase is a luxury travel concierge. We design international journeys around the way you like to travel, and look after every detail from the first idea to the flight home &mdash; and the same quiet care extends beyond leisure.</p>
         <div class="dw-also" data-wm="1">
-          <a href="#" onclick="showItinerary('corporatePage','home');return false;" data-wm="1"><b data-wm="1">Corporate Travel</b><span data-wm="1">Teams moved, seamlessly</span></a>
-          <a href="#" onclick="showItinerary('eventsPage','home');return false;" data-wm="1"><b data-wm="1">Event Logistics</b><span data-wm="1">Guests and crews, choreographed</span></a>
-          <a href="#" onclick="showItinerary('visaPage','home');return false;" data-wm="1"><b data-wm="1">Visa Services</b><span data-wm="1">Approvals, quietly handled</span></a>
+          <a href="#" onclick="showItinerary('corporatePage','home');return false;" data-wm="1"><b data-wm="1">Corporate Travel</b><span data-wm="1">Teams moved, seamlessly</span><i data-wm="1">&rarr;</i></a>
+          <a href="#" onclick="showItinerary('eventsPage','home');return false;" data-wm="1"><b data-wm="1">Event Logistics</b><span data-wm="1">Guests and crews, choreographed</span><i data-wm="1">&rarr;</i></a>
+          <a href="#" onclick="showItinerary('visaPage','home');return false;" data-wm="1"><b data-wm="1">Visa Services</b><span data-wm="1">Approvals, quietly handled</span><i data-wm="1">&rarr;</i></a>
         </div>
-        <button type="button" class="dw-link" data-wm="1" onclick="openPlanner()">Plan your journey &rarr;</button>
       </div>
       <div class="dw-card dw-c1" tabindex="0" role="button" aria-label="Bespoke Curation">
         <div class="dw-flip">
