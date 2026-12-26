@@ -3025,8 +3025,9 @@ footer.ft2{background:linear-gradient(180deg,#12283F 0%,#0C1D2F 100%);border-top
   .wc .wc-lede{display:none!important}
   .wc .wc-live{font-size:22px!important;letter-spacing:.18em!important;gap:18px!important}
   .wc .wc-dot{width:12px!important;height:12px!important}
-  .wc .wc-close{position:fixed!important;top:96px!important;right:86px!important;width:84px!important;height:84px!important;z-index:5}
-  .wc .wc-close svg{width:34px!important;height:34px!important}
+  .wc .wc-close{position:absolute!important;top:34px!important;right:34px!important;width:100px!important;height:100px!important;z-index:20;background:#fff!important;border:0!important;box-shadow:0 6px 24px rgba(0,0,0,.35)!important;opacity:1!important;visibility:visible!important}
+  .wc .wc-close svg{width:46px!important;height:46px!important;color:#162C44!important}
+  .wc .wc-close svg path{stroke-width:2.6!important;stroke:#162C44!important}
   .wc .wc-main{padding:56px 52px 80px!important}
   .wc .wc-ask{font-size:74px!important;margin:0 0 14px!important}
   .wc .wc-sub{font-size:30px!important;line-height:1.5!important;margin:0 0 44px!important}
@@ -6096,6 +6097,11 @@ window.akJourney=function(pid,n){
   new MutationObserver(function(ms){ ms.forEach(function(m){ for(var i=0;i<m.addedNodes.length;i++){ if(m.addedNodes[i].nodeType===1) pend.push(m.addedNodes[i]); } });
     if(pend.length&&!tm) tm=setTimeout(function(){ var n=pend; pend=[]; tm=null; n.forEach(function(x){ run(x); }); },80); }).observe(document.body,{childList:true,subtree:true});
 })();
+</script>
+<script>/* v90: on phones keep the close (x) button on the card itself, above the scrolling form */
+(function(){try{if(!matchMedia('(hover:none) and (pointer:coarse)').matches) return;
+var b=document.querySelector('#enquiryModal .wc-close'), d=document.querySelector('#enquiryModal .wc-dialog');
+if(b&&d) d.appendChild(b);}catch(e){}})();
 </script>
 </body>
 </div></html>
