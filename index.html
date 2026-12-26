@@ -3204,6 +3204,26 @@ footer.ft2{background:linear-gradient(180deg,#12283F 0%,#0C1D2F 100%);border-top
   .wway-btn svg{width:34px;height:34px}
 }
 </style>
+<style>/* v102: "The WanderEase Way" — ivory editorial band, no photograph */
+.wway{background:#F7F3EB;color:#162C44;border-top:1px solid #E6DCC8;border-bottom:1px solid #E6DCC8}
+.wway:before{background:radial-gradient(ellipse 70% 60% at 50% 46%,rgba(255,255,255,.9),rgba(247,243,235,0) 70%)}
+.wway:after{content:'';position:absolute;left:50%;top:50%;width:min(86vw,880px);aspect-ratio:1;transform:translate(-50%,-52%);border-radius:50%;border:1px solid rgba(184,148,90,.22);box-shadow:0 0 0 clamp(36px,6vw,84px) rgba(184,148,90,.0),inset 0 0 0 clamp(36px,6vw,84px) rgba(247,243,235,0);z-index:-1;pointer-events:none;outline:1px solid rgba(184,148,90,.12);outline-offset:clamp(36px,6vw,84px)}
+.wway-rule{background:linear-gradient(180deg,#B8945A,rgba(184,148,90,0))}
+.wway-line{color:#162C44;text-shadow:none}
+.wway-line em{color:#A57F3F}
+.wway-count{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:clamp(36px,4.6vw,56px) 0 0;font-family:'Cormorant Garamond',Georgia,serif;color:#7D8A99;letter-spacing:.22em;font-size:13px}
+.wway-count b{font-weight:600;color:#162C44;font-size:15px}
+.wway-bar{margin-top:18px}
+.wway-bar i{background:rgba(22,44,68,.16)}
+.wway-bar i:after{background:#162C44}
+.wway-btn{background:#162C44;color:#fff;border:1px solid #162C44}
+.wway-btn:hover{background:transparent;color:#162C44;border-color:#162C44}
+@media (hover:none) and (pointer:coarse){
+  .wway-count{font-size:30px;gap:18px;margin-top:84px}
+  .wway-count b{font-size:34px}
+  .wway-bar{margin-top:40px}
+}
+</style>
 <style>/* v99: journey planner — a full white, one-question-at-a-time sheet (different from the consultation popup) */
 .pm{position:fixed;inset:0;z-index:10060;background:#fff;color:#162C44;display:flex;flex-direction:column;font-family:'Tenor Sans','Gill Sans',Arial,sans-serif;opacity:0;transition:opacity .45s ease}
 .pm[hidden]{display:none}
@@ -3870,7 +3890,6 @@ window.WE_PAGES=function(){return Array.prototype.map.call(document.querySelecto
 
 <!-- ████ THE WANDEREASE WAY ████ -->
 <section class="wway" id="way" aria-label="The WanderEase promise">
-  <img class="wway-bg" src="assets/69c31e1512ff-141k.webp" alt="" loading="lazy" decoding="async" data-wm="1">
   <div class="wway-in">
     <span class="wway-rule" aria-hidden="true"></span>
     <div class="wway-stage">
@@ -3879,6 +3898,7 @@ window.WE_PAGES=function(){return Array.prototype.map.call(document.querySelecto
       <p class="wway-line" data-wm="1">Visas, stays, transfers and every detail&nbsp;&mdash; <em data-wm="1">quietly taken care of.</em></p>
       <p class="wway-line" data-wm="1">Wherever you wish to go, <em data-wm="1">we will take you there, beautifully.</em></p>
     </div>
+    <div class="wway-count" aria-hidden="true"><b id="wwNum">01</b><span>/ 04</span></div>
     <div class="wway-bar" role="tablist" aria-label="Statements"><button type="button" class="on" aria-label="Statement 1"><i></i></button><button type="button" aria-label="Statement 2"><i></i></button><button type="button" aria-label="Statement 3"><i></i></button><button type="button" aria-label="Statement 4"><i></i></button></div>
     <button type="button" class="wway-btn" onclick="openPlanner()"><span data-wm="1">Plan your journey</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
   </div>
@@ -6619,7 +6639,7 @@ window.addEventListener('load',function(){bleed();setTimeout(bleed,600);}); wind
 </script>
 <script>/* v99: rotate the intro statements every 7 seconds */
 (function(){try{var L=[].slice.call(document.querySelectorAll('#way .wway-line')),B=[].slice.call(document.querySelectorAll('#way .wway-bar button')); if(L.length<2) return; var i=0,t;
-function show(n){ L[i].classList.remove('on'); B[i].classList.remove('on'); i=n; L[i].classList.add('on'); void B[i].offsetWidth; B[i].classList.add('on'); }
+function show(n){ L[i].classList.remove('on'); B[i].classList.remove('on'); i=n; L[i].classList.add('on'); void B[i].offsetWidth; B[i].classList.add('on'); var nm=document.getElementById('wwNum'); if(nm) nm.textContent='0'+(i+1); }
 function arm(){ clearInterval(t); t=setInterval(function(){ if(document.hidden) return; show((i+1)%L.length); },7000); }
 B.forEach(function(b,n){ b.addEventListener('click',function(){ show(n); arm(); }); }); arm();}catch(e){}})();
 </script>
