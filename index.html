@@ -3223,6 +3223,22 @@ footer.ft2{background:linear-gradient(180deg,#12283F 0%,#0C1D2F 100%);border-top
   .wway-count b{font-size:34px}
   .wway-bar{margin-top:40px}
 }
+
+/* v103: compact band — about half a desktop screen, about a third of a phone screen */
+.wway{padding:clamp(52px,6.4vh,70px) 48px clamp(52px,6.4vh,70px)}
+.wway-rule{display:none}
+.wway-line{font-size:clamp(28px,3.9vw,56px)}
+.wway:after{width:auto;height:190%;max-width:none;outline-offset:clamp(30px,5vw,64px)}
+.wway-count{margin-top:clamp(22px,3.2vh,32px)}
+.wway-bar{margin:14px 0 clamp(24px,3.6vh,34px)}
+.wway-btn{padding:15px 36px}
+@media (hover:none) and (pointer:coarse){
+  .wway{padding:84px 90px 84px}
+  .wway-line{font-size:78px!important;line-height:1.2!important}
+  .wway-count{margin-top:44px}
+  .wway-bar{margin:26px 0 44px}
+  .wway-btn{padding:32px 76px}
+}
 </style>
 <style>/* v99: journey planner — a full white, one-question-at-a-time sheet (different from the consultation popup) */
 .pm{position:fixed;inset:0;z-index:10060;background:#fff;color:#162C44;display:flex;flex-direction:column;font-family:'Tenor Sans','Gill Sans',Arial,sans-serif;opacity:0;transition:opacity .45s ease}
