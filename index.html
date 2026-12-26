@@ -5821,11 +5821,13 @@ window.weMail=function(fields,files,onProgress){
     function b64(blob){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ var t=String(r.result); res(t.slice(t.indexOf(',')+1)); }; r.onerror=rej; r.readAsDataURL(blob); }); }
     var url=window.WE_MAIL_URL;
     Promise.all(files.map(function(f){ return b64(f.blob).then(function(d){ return {name:f.name,type:f.blob.type||'application/octet-stream',label:f.l||'',data:d}; }); })).then(function(atts){
-      var xhr=new XMLHttpRequest(); xhr.open('POST',url); xhr.setRequestHeader('Content-Type','text/plain;charset=utf-8'); xhr.timeout=240000;
-      if(onProgress&&xhr.upload) xhr.upload.onprogress=function(ev){ if(ev.lengthComputable) onProgress(Math.round(ev.loaded/ev.total*100)); };
-      xhr.onload=function(){ var j={}; try{ j=JSON.parse(xhr.responseText); }catch(e){} resolve({ok:xhr.status>=200&&xhr.status<300&&j.ok===true,error:j.error||('error '+xhr.status)}); };
-      xhr.onerror=xhr.ontimeout=function(){ resolve({ok:false,network:true,error:'network'}); };
-      xhr.send(JSON.stringify({fields:fields,attachments:atts}));
+      var tm=null, pct=5; if(onProgress){ onProgress(pct); tm=setInterval(function(){ pct=Math.min(92,pct+(92-pct)*0.08); onProgress(Math.round(pct)); },600); }
+      var ctl=('AbortController' in window)?new AbortController():null, to=setTimeout(function(){ if(ctl) ctl.abort(); },240000);
+      fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fields:fields,attachments:atts}),redirect:'follow',signal:ctl?ctl.signal:undefined})
+        .then(function(r){ return r.text().then(function(t){ var j={}; try{ j=JSON.parse(t); }catch(e){} return {st:r.status,j:j}; }); })
+        .then(function(o){ if(onProgress) onProgress(100); resolve({ok:o.st>=200&&o.st<300&&o.j.ok===true,error:o.j.error||('error '+o.st)}); })
+        .catch(function(){ resolve({ok:false,network:true,error:'network'}); })
+        .then(function(){ clearTimeout(to); if(tm) clearInterval(tm); });
     }).catch(function(){ resolve({ok:false,error:'could not read the files'}); });
   });
 };
