@@ -3123,10 +3123,11 @@ footer.ft2{background:linear-gradient(180deg,#12283F 0%,#0C1D2F 100%);border-top
 .nav-tel:hover{opacity:.75}
 .nav.scrolled .nav-tel{color:#162C44!important}
 @media (hover:none) and (pointer:coarse){
-  .nav-right{gap:24px}
-  .nav-tel{font-size:33px!important;gap:14px;letter-spacing:.06em}
-  .nav-tel svg{width:30px;height:30px}
+  .nav-tel{display:none!important}
 }
+</style>
+<style>/* v96: the consultation popup always sits above category pages / panels */
+.modal-wrap.wc{z-index:10050!important}
 </style>
 </head>
 <body>
@@ -3520,10 +3521,8 @@ window.WE_PAGES=function(){return Array.prototype.map.call(document.querySelecto
         <div class="wc-chips wc-gen" role="radiogroup" aria-label="Topic">
           <label class="wc-chip"><input type="radio" name="topic" value="Plan a journey"><span>Plan a journey</span></label>
           <label class="wc-chip"><input type="radio" name="topic" value="Visa assistance"><span>Visa assistance</span></label>
-          <label class="wc-chip"><input type="radio" name="topic" value="Honeymoon"><span>Honeymoon</span></label>
           <label class="wc-chip"><input type="radio" name="topic" value="Corporate travel"><span>Corporate travel</span></label>
           <label class="wc-chip"><input type="radio" name="topic" value="Event logistics"><span>Event logistics</span></label>
-          <label class="wc-chip"><input type="radio" name="topic" value="Something else"><span>Something else</span></label>
         </div>
         <div class="wc-row">
           <label class="wc-field"><span class="wc-lab">Full name</span><input id="wcName" name="name" type="text" autocomplete="name" required placeholder="Your name"><em class="wc-err">Please enter your name</em></label>
