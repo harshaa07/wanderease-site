@@ -2861,8 +2861,12 @@ html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
 </style>
 <style>/* v78: phones show the desktop layout scaled to fit (viewport width 1120); hero is taller and the video is cropped slightly on all sides */
 @media (hover:none) and (pointer:coarse){
-  .hero{height:78vw!important;min-height:0!important;overflow:hidden!important}
-  .hero video{transform:scale(1.1)!important;transform-origin:center center}
+  .hero{height:50vh!important;min-height:0!important;overflow:hidden!important}
+  .hero video{transform:none!important;object-fit:cover!important;object-position:50% 50%;transition:object-position .9s ease}
+  .hero-content{bottom:90px!important;left:52px!important}
+  .hero-scroll{display:none!important}
+  .hero-cta-btn{padding:34px 70px!important;background:#F4B63F!important;color:#10202F!important;border:0!important;border-radius:6px!important;font-weight:700!important;box-shadow:0 10px 40px rgba(244,182,63,.55),0 0 0 3px rgba(255,255,255,.35)!important;gap:22px!important}
+  .hero-cta-btn .btn-arrow{color:#10202F!important}
   .ab-hero{height:min(92vh,56vw)!important}
   .mu-page .mu-hero{height:min(88vh,56vw)!important}
   .mu-page .mu-ban{height:min(72vh,48vw)!important}
@@ -5978,13 +5982,25 @@ window.akJourney=function(pid,n){
       var cs=getComputedStyle(el); var fs=parseFloat(cs.fontSize); if(!fs) continue;
       list.push([el,fs,parseFloat(cs.letterSpacing)||0]); }
     for(var k=0;k<list.length;k++){ var e=list[k][0],f=list[k][1],l=list[k][2],o=map(f),cap=1.6; if(e.closest&&e.closest('.mu-page')){ o=f<=12?Math.max(f,17):f*1.18; cap=1.15; }
-      if(e.classList&&e.classList.contains('nav-logo-text')) o=52; e.style.setProperty('font-size',o.toFixed(1)+'px','important');
+      if(e.classList&&e.classList.contains('nav-logo-text')) o=52; if(e.classList&&(e.classList.contains('hero-cta-btn')||e.classList.contains('btn-arrow'))) o=44; e.style.setProperty('font-size',o.toFixed(1)+'px','important');
       if(l>0) e.style.setProperty('letter-spacing',(l*Math.min(o/f,cap)).toFixed(2)+'px','important');
       e.setAttribute('data-wm','1'); }
   }
   function go(){ run(document.body); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
   window.addEventListener('load',function(){ setTimeout(go,300); setTimeout(go,2500); });
+  function fitSlogan(){ var el=document.querySelector('.hero-slogan'); if(!el) return;
+    el.style.setProperty('white-space','nowrap','important'); el.style.setProperty('display','inline-block','important');
+    el.style.setProperty('font-size','60px','important'); var w=el.getBoundingClientRect().width;
+    var target=0.70*window.innerWidth; if(w>0){ el.style.setProperty('font-size',(60*target/w).toFixed(1)+'px','important'); el.setAttribute('data-wm','1'); } }
+  var V=document.getElementById('heroVideo');
+  /* scene crop: lion, fjord, island, desert, aurora, forest (5 s each) */
+  var POS=[29,60,53,50,50,50];
+  function scenePos(){ if(!V) return; var i=Math.min(POS.length-1,Math.floor((V.currentTime||0)/5)); V.style.setProperty('object-position',POS[i]+'% 50%','important'); }
+  if(V){ V.addEventListener('timeupdate',scenePos); V.addEventListener('seeked',scenePos); scenePos(); }
+  function go2(){ go(); fitSlogan(); }
+  window.addEventListener('load',function(){ setTimeout(fitSlogan,400); setTimeout(fitSlogan,2600); });
+  window.addEventListener('resize',fitSlogan);
   var pend=[],tm=null;
   new MutationObserver(function(ms){ ms.forEach(function(m){ for(var i=0;i<m.addedNodes.length;i++){ if(m.addedNodes[i].nodeType===1) pend.push(m.addedNodes[i]); } });
     if(pend.length&&!tm) tm=setTimeout(function(){ var n=pend; pend=[]; tm=null; n.forEach(function(x){ run(x); }); },80); }).observe(document.body,{childList:true,subtree:true});
