@@ -3054,6 +3054,11 @@ footer.ft2{background:linear-gradient(180deg,#12283F 0%,#0C1D2F 100%);border-top
   .wc .wc-ref{font-size:22px!important}
 }
 </style>
+<style>/* v91: phones — 3D catalog rows run edge to edge, no white fades at the sides */
+@media (hover:none) and (pointer:coarse){
+  [style*="width:120px;background:linear-gradient(to right"],[style*="width:120px;background:linear-gradient(to left"]{display:none!important}
+}
+</style>
 </head>
 <body>
 <script>/* ════ PAYMENTS — Razorpay Payment Pages ═════════════════════════════════════════════
@@ -6102,6 +6107,14 @@ window.akJourney=function(pid,n){
 (function(){try{if(!matchMedia('(hover:none) and (pointer:coarse)').matches) return;
 var b=document.querySelector('#enquiryModal .wc-close'), d=document.querySelector('#enquiryModal .wc-dialog');
 if(b&&d) d.appendChild(b);}catch(e){}})();
+</script>
+<script>/* v91: make the three home catalog rows full-bleed on phones */
+(function(){try{if(!matchMedia('(hover:none) and (pointer:coarse)').matches) return;
+function bleed(){['cRow1','cRow2','cRow3'].forEach(function(id){var r=document.getElementById(id); if(!r) return;
+ var w=r.parentElement&&r.parentElement.parentElement; if(!w) return;
+ w.style.marginLeft='0'; w.style.marginRight='0'; var l=w.getBoundingClientRect().left+(window.pageXOffset||0);
+ if(l>0){ w.style.marginLeft=(-l)+'px'; w.style.marginRight=(-l)+'px'; } });}
+window.addEventListener('load',function(){bleed();setTimeout(bleed,600);}); window.addEventListener('resize',bleed); bleed();}catch(e){}})();
 </script>
 </body>
 </div></html>
