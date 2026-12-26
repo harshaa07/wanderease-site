@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280, user-scalable=yes, viewport-fit=cover">
+<meta name="viewport" content="width=1120, user-scalable=yes, viewport-fit=cover">
 <title>WanderEase — Anything. Anywhere. Anytime.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2859,9 +2859,10 @@ html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
  .sec-head{align-items:flex-start!important}
 }
 </style>
-<style>/* v77: phones show the desktop layout scaled to fit (viewport width 1280), with desktop-like hero proportions */
+<style>/* v78: phones show the desktop layout scaled to fit (viewport width 1120); hero is taller and the video is cropped slightly on all sides */
 @media (hover:none) and (pointer:coarse){
-  .hero{height:min(85vh,53vw)!important;min-height:0!important}
+  .hero{height:78vw!important;min-height:0!important;overflow:hidden!important}
+  .hero video{transform:scale(1.1)!important;transform-origin:center center}
   .ab-hero{height:min(92vh,56vw)!important}
   .mu-page .mu-hero{height:min(88vh,56vw)!important}
   .mu-page .mu-ban{height:min(72vh,48vw)!important}
