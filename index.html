@@ -5573,53 +5573,77 @@ function _oldShowMonth(m){
   #aboutPage .wab-trust .wab-rule{display:block;width:56px;height:1px;background:rgba(255,255,255,.5);margin:44px auto 36px}
   #aboutPage .wab-trust p{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(20px,1.9vw,26px);font-weight:300;line-height:1.6;color:rgba(255,255,255,.9)}
   #aboutPage .wab-trust .wab-by{display:block;margin-top:40px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+    /* v5 order + founder letter */
+  #aboutPage .wab-hero{padding-bottom:clamp(40px,5vw,72px)}
+  #aboutPage .wab-hero h1 em{font-size:.78em;line-height:1.15}
+  #aboutPage .wab-photo{max-width:420px}
+  #aboutPage .wab-phil{padding-top:clamp(24px,3vw,40px)}
+  #aboutPage .wab-story{border-top:0;background:var(--soft);padding-bottom:clamp(60px,8vw,110px)}
+  #aboutPage .wab-founder{padding:clamp(64px,8vw,112px) 0}
+  #aboutPage .wab-founder .wab-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,96px);align-items:center}
+  #aboutPage .wab-fphoto{position:relative;margin:0;aspect-ratio:4/5;max-width:420px;width:100%}
+  #aboutPage .wab-fphoto:before{content:'';position:absolute;inset:20px -20px -20px 20px;border:1px solid var(--ink);z-index:0}
+  #aboutPage .wab-fphoto img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+  #aboutPage .wab-fletter h2{font-size:clamp(34px,3.8vw,54px);line-height:1.1;margin:22px 0 26px}
+  #aboutPage .wab-fletter h2 em{font-style:italic;color:#4A6B8F}
+  #aboutPage .wab-fletter p{font-size:clamp(17px,1.35vw,19px);line-height:1.95;font-weight:300;color:#3B4858;max-width:560px}
+  #aboutPage .wab-fletter p+p{margin-top:20px}
+  #aboutPage .wab-fletter .wab-sign{margin-top:34px}
+  #aboutPage .wab-end2{padding:0 0 clamp(64px,8vw,104px)}
+  #aboutPage .wab-end2 .wab-wrap{display:block;max-width:760px}
+  #aboutPage .wab-end2 .wab-card{text-align:center}
+  #aboutPage .wab-end2 .wab-card h3{max-width:520px;margin:18px auto 28px}
+  #aboutPage .wab-end2 .wab-card a{text-align:center}
+  @media(max-width:860px){#aboutPage .wab-founder .wab-wrap{grid-template-columns:1fr}#aboutPage .wab-fphoto{margin:0 20px 20px 0;max-width:340px}}
     </style>
   <div class="wab">
 
     <section class="wab-hero"><div class="wab-wrap">
       <div>
-        <span class="wab-eyebrow">About WanderEase</span>
-        <h1>Travel you can trust.<em>Journeys you will never regret.</em></h1>
-        <p class="wab-lede">Choosing a travel company asks for trust, and trust is not easily given. WanderEase exists to earn it, and to keep it, on every journey.</p>
-        <div class="wab-sign"><i></i><div><b>Harsha Sannapureddy</b><span>Founder &amp; Director</span></div></div>
+        <span class="wab-eyebrow">The WanderEase Promise</span>
+        <h1>Six promises.<em>Kept from the first call to the final day.</em></h1>
+        <p class="wab-lede">Trust is the rarest luxury in travel. WanderEase was founded to deserve it, through six commitments we make to every guest, on every journey.</p>
       </div>
       <div class="wab-photo">
-        <figure><img src="assets/founder-harsha.webp" alt="Harsha Sannapureddy, Founder and Director of WanderEase" decoding="async"></figure>
-        <div class="wab-tag">Founder &amp; Director</div>
+        <figure><img src="https://images.pexels.com/photos/37042157/pexels-photo-37042157.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:50% 38%" alt="The City Palace, Udaipur, at sunset" decoding="async"></figure>
       </div>
     </div></section>
 
+    <section class="wab-phil"><div class="wab-wrap"><div class="wab-ch"><figure class="wab-chimg"><img src="https://images.pexels.com/photos/33658452/pexels-photo-33658452.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:42% 50%" alt="Heritage palaces on Lake Pichola at dusk" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">Before You Depart</span><h3 class="wab-chh">Knowledge and design</h3><div class="wab-pr"><span class="n">I</span><div><h3>Knowledge of Every Destination</h3><p>Before a single day is planned, we introduce you to your destination: its character, its seasons, its treasures. You arrive well informed, and nothing of importance passes you by.</p></div></div><div class="wab-pr"><span class="n">II</span><div><h3>A Journey Composed for You</h3><p>Adventurer or contemplative wanderer, collector of rare residences or devotee of great sights. We ask, we listen, and we compose every day around your temperament and the way you wish to spend.</p></div></div></div></div><div class="wab-ch rev"><figure class="wab-chimg"><img src="https://images.pexels.com/photos/15883430/pexels-photo-15883430.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:50% 78%" alt="A yacht cruising at golden sunset" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">As Your Plans Evolve</span><h3 class="wab-chh">An itinerary that yields to you</h3><div class="wab-pr"><span class="n">III</span><div><h3>Amended at Your Pleasure</h3><p>Your journey is never set in stone. Change it whenever you wish, and never be met with an unexpected change in price.</p></div></div></div></div><div class="wab-ch"><figure class="wab-chimg"><img src="https://images.pexels.com/photos/40495027/pexels-photo-40495027.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:50% 62%" alt="A concierge at an elegant desk" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">Wherever You Are</span><h3 class="wab-chh">Always within reach</h3><div class="wab-pr"><span class="n">IV</span><div><h3>A Concierge by Day and by Night</h3><p>Around the clock, every day of the year, a person answers your call. Never a machine.</p></div></div><div class="wab-pr"><span class="n">V</span><div><h3>Resolved at Once</h3><p>No complaint to lodge, no case to assign, no follow-up to chase. Reach us, and the matter is attended to there and then.</p></div></div></div></div><div class="wab-ch rev"><figure class="wab-chimg"><img src="https://images.pexels.com/photos/29318856/pexels-photo-29318856.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:30% 50%" alt="Sunset over the sea at twilight" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">On Your Final Day</span><h3 class="wab-chh">Satisfaction, before settlement</h3><div class="wab-pr"><span class="n">VI</span><div><h3>Delight First, Payment After</h3><p>Should you wish, retain the final 25% until the last day of your journey, and settle it only when you are entirely delighted.</p></div></div></div></div></div></section>
+
     <section class="wab-story"><div class="wab-wrap">
-      <div><span class="wab-eyebrow">Our Story</span><h2>Why WanderEase <em>exists</em></h2></div>
+      <div><span class="wab-eyebrow">Our Philosophy</span><h2>Why WanderEase <em>exists</em></h2></div>
       <div class="wab-body">
         <p>I studied how many travel companies work, and found the same story. When something went wrong on a trip, no one was there. A complaint had to be raised, assigned to someone, and followed up again and again before anything was resolved.</p>
         <p>Itineraries were identical for every traveller, whatever their temperament or taste. Changing one brought unexplained changes in price. And there was never a promise that you would be happy at the end.</p>
-        <p>WanderEase is my answer: the finest experience that each budget can buy, planned around the guest, and backed by a real person at every hour. Value and your satisfaction always come before our margins.</p>
+        <p>WanderEase is the answer: the finest experience that each budget can buy, composed around the guest, and backed by a real person at every hour. Your satisfaction and your value always come before our margins.</p>
       </div>
     </div></section>
 
-    <section class="wab-phil"><div class="wab-wrap"><header><span class="wab-eyebrow">Our Promises</span><h2>From your first call <em>to your last day</em></h2></header><div class="wab-ch"><figure class="wab-chimg"><img src="assets/a525998e9ed3-178k.webp" alt="Bali temple on a lake" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">Before you travel</span><h3 class="wab-chh">Knowing, then designing</h3><div class="wab-pr"><span class="n">01</span><div><h3>Know every place before you arrive</h3><p>Before we plan a single day, we introduce you to your destination: its character, its seasons, its essential sights. You arrive informed, and nothing worth experiencing passes you by.</p></div></div><div class="wab-pr"><span class="n">02</span><div><h3>Designed around you</h3><p>Adventurer or unhurried wanderer, collector of rare stays or seeker of great sights. We ask, we listen, and we shape every day around your taste and the way you prefer to spend.</p></div></div></div></div><div class="wab-ch rev"><figure class="wab-chimg"><img src="assets/13e0496e9dee-37k.webp" alt="Seaplane over turquoise water" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">As your plans evolve</span><h3 class="wab-chh">Your itinerary, always yours</h3><div class="wab-pr"><span class="n">03</span><div><h3>Change it whenever you wish</h3><p>Your journey is never fixed. Adjust it at any moment, and a change never arrives with an unexpected price.</p></div></div></div></div><div class="wab-ch"><figure class="wab-chimg"><img src="assets/concierge-desk.webp" alt="A concierge taking a call" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">Wherever you are</span><h3 class="wab-chh">Always within reach</h3><div class="wab-pr"><span class="n">04</span><div><h3>A concierge, day and night</h3><p>Twenty-four hours, seven days a week, every call is answered by a person, never a machine.</p></div></div><div class="wab-pr"><span class="n">05</span><div><h3>Resolved, not reported</h3><p>No complaint to file, no case to assign, no follow-ups to chase. Reach us, and it is handled there and then.</p></div></div></div></div><div class="wab-ch rev"><figure class="wab-chimg"><img src="assets/f7c9aafc7609-45k.webp" alt="Sunset over a Maldives jetty" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">On your last day</span><h3 class="wab-chh">Delighted, then settled</h3><div class="wab-pr"><span class="n">06</span><div><h3>Pay the final 25% at the end</h3><p>If you wish, keep 25% until the last day of your trip, and settle it only once you are happy.</p></div></div></div></div></div></section>
-
-    <section class="wab-trust" style="background-image:linear-gradient(rgba(14,30,48,.58),rgba(14,30,48,.74)),url(assets/cadf76adaa42-335k.webp)"><div class="wab-wrap">
+    <section class="wab-trust" style="background-image:linear-gradient(rgba(14,30,48,.6),rgba(14,30,48,.76)),url(https://images.pexels.com/photos/28843922/pexels-photo-28843922.jpeg?auto=compress&cs=tinysrgb&w=1800)"><div class="wab-wrap">
       <span class="wab-eyebrow">Our Pledge</span>
-      <q>Trusting a travel company is never easy. We make sure no guest ever loses that trust.</q>
+      <q>Trusting a travel company is never easy. We make certain that no guest ever loses that trust.</q>
       <i class="wab-rule"></i>
       <p>Travel with us once, and you will never look elsewhere.<br>That is not a slogan. It is our promise.</p>
-      <span class="wab-by">Harsha Sannapureddy &middot; Founder &amp; Director</span>
     </div></section>
 
-    <section class="wab-end"><div class="wab-wrap">
-      <div>
-        <span class="wab-eyebrow">The Person Behind It</span>
+    <section class="wab-founder"><div class="wab-wrap">
+      <figure class="wab-fphoto"><img src="assets/founder-harsha.webp" alt="Harsha Sannapureddy, Founder and Director of WanderEase" loading="lazy" decoding="async"></figure>
+      <div class="wab-fletter">
+        <span class="wab-eyebrow">A Word from the Founder</span>
         <h2>A promise <em>from me</em></h2>
-        <p>I am Harsha Sannapureddy, the founder of WanderEase. Whenever you need us on a journey, a real person will answer. My wish is simple: that you return home glad you chose us, and that you choose us again.</p>
-        <button class="wab-btn" onclick="openModal()">Plan a journey</button>
+        <p>Trust is hard to earn in travel. I began WanderEase so that no guest would ever feel unheard, unsure or unsettled on a journey.</p>
+        <p>Every promise on this page is made personally, and kept. Whenever you need us, a real person will answer, and my wish is simple: that you return home glad you chose us, and that you choose us again.</p>
+        <div class="wab-sign"><i></i><div><b>Harsha Sannapureddy</b><span>Founder &amp; Director</span></div></div>
       </div>
+    </div></section>
+
+    <section class="wab-end wab-end2"><div class="wab-wrap">
       <aside class="wab-card">
-        <span class="wab-eyebrow">Get in touch</span>
-        <h3>Tell us where you want to go. We will handle everything else.</h3>
+        <span class="wab-eyebrow">Begin Your Journey</span>
+        <h3>Tell us where you wish to go. We will attend to everything else.</h3>
         <a href="mailto:bookings@wanderease.com"><span>Email</span>bookings@wanderease.com</a>
-        <a href="tel:+919515855855"><span>Phone</span>+91 9515 855 855</a>
+        <a href="tel:+919515855855"><span>Telephone</span>+91 9515 855 855</a>
         <button class="wab-btn" onclick="openModal()">Plan my journey</button>
       </aside>
     </div></section>
