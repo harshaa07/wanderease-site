@@ -5546,14 +5546,34 @@ function _oldShowMonth(m){
   #aboutPage .wab-how .wab-pil{padding-bottom:6px}
   @media(max-width:860px){#aboutPage .wab-grid{grid-template-columns:1fr 1fr}#aboutPage .wab-pil{border-bottom:0;padding-right:0}}
   @media(max-width:520px){#aboutPage .wab-grid{grid-template-columns:1fr}}
-    </style>
+    /* v3 promise chapters */
+  #aboutPage .wab-phil header{max-width:720px;margin-bottom:clamp(40px,5vw,72px)}
+  #aboutPage .wab-ch{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center;padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--line)}
+  #aboutPage .wab-ch:first-of-type{border-top:1px solid var(--ink)}
+  #aboutPage .wab-ch.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  #aboutPage .wab-ch.rev .wab-chimg{order:2}
+  #aboutPage .wab-chimg{position:relative;margin:0;aspect-ratio:1/1;max-width:460px;width:100%}
+  #aboutPage .wab-ch.rev .wab-chimg{justify-self:end}
+  #aboutPage .wab-chimg:before{content:'';position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--ink);z-index:0}
+  #aboutPage .wab-ch.rev .wab-chimg:before{inset:18px 18px -18px -18px}
+  #aboutPage .wab-chimg img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+  #aboutPage .wab-chh{font-size:clamp(30px,3.2vw,44px);line-height:1.12;margin:16px 0 8px}
+  #aboutPage .wab-pr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px;padding:24px 0;border-top:1px solid var(--line);margin-top:6px}
+  #aboutPage .wab-pr:first-of-type{margin-top:22px}
+  #aboutPage .wab-pr .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;letter-spacing:.14em;color:#4A6B8F;padding-top:5px}
+  #aboutPage .wab-pr h3{font-size:clamp(23px,2vw,28px);line-height:1.2;margin-bottom:9px}
+  #aboutPage .wab-pr p{font-size:16px;line-height:1.85;font-weight:300;color:#3B4858;max-width:520px}
+  @media(max-width:860px){#aboutPage .wab-ch,#aboutPage .wab-ch.rev{grid-template-columns:1fr}#aboutPage .wab-ch.rev .wab-chimg{order:0;justify-self:start}#aboutPage .wab-chimg{max-width:340px;margin:0 18px 18px 0}}
+    #aboutPage .wab-story{padding-bottom:clamp(44px,5vw,72px)}
+  #aboutPage .wab-phil{padding-top:clamp(48px,6vw,80px)}
+  </style>
   <div class="wab">
 
     <section class="wab-hero"><div class="wab-wrap">
       <div>
         <span class="wab-eyebrow">About WanderEase</span>
-        <h1>Travel you will never regret choosing.<em>The best value, always.</em></h1>
-        <p class="wab-lede">WanderEase exists so that every guest gets the best experience their budget can buy, and misses nothing important along the way.</p>
+        <h1>Journeys you will never regret.<em>The finest experience your budget can buy.</em></h1>
+        <p class="wab-lede">At WanderEase, every guest receives the very best that their budget allows, with nothing important left unseen along the way.</p>
         <div class="wab-sign"><i></i><div><b>Harsha Sannapureddy</b><span>Founder &amp; Director</span></div></div>
       </div>
       <div class="wab-photo">
@@ -5563,46 +5583,27 @@ function _oldShowMonth(m){
     </div></section>
 
     <section class="wab-story"><div class="wab-wrap">
-      <div><span class="wab-eyebrow">Why I Started WanderEase</span><h2>Because travel companies <em>can do better</em></h2></div>
+      <div><span class="wab-eyebrow">Our Story</span><h2>Why WanderEase <em>exists</em></h2></div>
       <div class="wab-body">
-        <p>I looked closely at how many travel companies work. When a guest had a problem on a trip, nobody was available to solve it straight away. You had to raise a complaint first, wait for it to be assigned to someone, and then follow up again and again until it was sorted.</p>
-        <p>The itineraries were the same for every traveller, whatever their mindset or interests. Changing one meant unexpected changes in price. And nowhere was there a promise that you would be satisfied.</p>
-        <p>I started WanderEase to do it differently: to give every guest the best possible experience in their price range, so that they feel happy they chose us and never regret it.</p>
+        <p>I studied how many travel companies work, and found the same story. When something went wrong on a trip, no one was there to help. A complaint had to be raised, assigned to someone, and followed up again and again before it was resolved.</p>
+        <p>Itineraries were identical for every traveller, whatever their temperament or taste. Changing one brought unexplained changes in price. And there was never a promise that you would be happy at the end.</p>
+        <p>WanderEase is my answer: the best possible experience in every price range, and guests who are glad they chose us.</p>
       </div>
     </div></section>
 
-    <section class="wab-phil"><div class="wab-wrap">
-      <header><span class="wab-eyebrow">Our Promises</span><h2>What you can <em>count on</em></h2></header>
-      <div class="wab-grid">
-        <div class="wab-pil"><span class="n">I</span><h3>A real person, any hour</h3><p>Our concierge is available 24&times;7, and every call is taken by a real person. No AI, no bots, at any time of day or night.</p></div>
-        <div class="wab-pil"><span class="n">II</span><h3>Problems solved immediately</h3><p>If something goes wrong on your trip, you reach someone straight away. You never raise a complaint first, wait for a case to be assigned, or chase repeated follow-ups.</p></div>
-        <div class="wab-pil"><span class="n">III</span><h3>An itinerary that bends</h3><p>Change your itinerary whenever you want. It is built around you, and changes are never met with unexpected jumps in price.</p></div>
-        <div class="wab-pil"><span class="n">IV</span><h3>Pay 25% on your last day</h3><p>If you choose, you pay the final 25% on the last day of your trip. It is how we make sure you are satisfied before you pay in full.</p></div>
-        <div class="wab-pil"><span class="n">V</span><h3>Planned around you</h3><p>Before we plan anything, we talk about the place and about you: adventurous or relaxed, unique stays or more attractions, and where you would rather spend.</p></div>
-        <div class="wab-pil"><span class="n">VI</span><h3>Know the place</h3><p>We give you complete knowledge of each destination while you travel, so nothing important is missed.</p></div>
-      </div>
-    </div></section>
+    <section class="wab-phil"><div class="wab-wrap"><header><span class="wab-eyebrow">Our Promises</span><h2>From your first call <em>to your last day</em></h2></header><div class="wab-ch"><figure class="wab-chimg"><img src="assets/a525998e9ed3-178k.webp" alt="Bali temple on a lake" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">Before you travel</span><h3 class="wab-chh">Knowing, then designing</h3><div class="wab-pr"><span class="n">01</span><div><h3>Know every place before you arrive</h3><p>Before we plan a single day, we introduce you to your destination: its character, its seasons, its essential sights. You arrive informed, and nothing worth experiencing passes you by.</p></div></div><div class="wab-pr"><span class="n">02</span><div><h3>Designed around you</h3><p>Adventurer or unhurried wanderer, collector of rare stays or seeker of great sights. We ask, we listen, and we shape every day around your taste and the way you prefer to spend.</p></div></div></div></div><div class="wab-ch rev"><figure class="wab-chimg"><img src="assets/13e0496e9dee-37k.webp" alt="Seaplane over turquoise water" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">As your plans evolve</span><h3 class="wab-chh">Your itinerary, always yours</h3><div class="wab-pr"><span class="n">03</span><div><h3>Change it whenever you wish</h3><p>Your journey is never fixed. Adjust it at any moment, and a change never arrives with an unexpected price.</p></div></div></div></div><div class="wab-ch"><figure class="wab-chimg"><img src="assets/concierge-desk.webp" alt="A concierge taking a call" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">Wherever you are</span><h3 class="wab-chh">Always within reach</h3><div class="wab-pr"><span class="n">04</span><div><h3>A concierge, day and night</h3><p>Twenty-four hours, seven days a week, every call is answered by a person, never a machine.</p></div></div><div class="wab-pr"><span class="n">05</span><div><h3>Resolved, not reported</h3><p>No complaint to file, no case to assign, no follow-ups to chase. Reach us, and it is handled there and then.</p></div></div></div></div><div class="wab-ch rev"><figure class="wab-chimg"><img src="assets/f7c9aafc7609-45k.webp" alt="Sunset over a Maldives jetty" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">On your last day</span><h3 class="wab-chh">Delighted, then settled</h3><div class="wab-pr"><span class="n">06</span><div><h3>Pay the final 25% at the end</h3><p>If you wish, keep 25% until the last day of your trip, and settle it only once you are happy.</p></div></div></div></div></div></section>
 
     <section class="wab-quote"><div class="wab-wrap">
       <span class="wab-mark">&ldquo;</span>
-      <q>Making a profit is secondary. Your satisfaction and the value you get for your money come first.</q>
+      <q>Profit comes second. Your delight, and the value you receive for every rupee, come first.</q>
       <span class="wab-by">Harsha Sannapureddy &middot; Founder &amp; Director</span>
-    </div></section>
-
-    <section class="wab-how"><div class="wab-wrap">
-      <header><span class="wab-eyebrow">How We Plan Your Journey</span><h2>A conversation <em>first</em></h2></header>
-      <div class="wab-grid">
-        <div class="wab-pil"><span class="n">01</span><h3>We talk</h3><p>We discuss the destination with you and ask what kind of traveller you are, so we understand what you want from the trip.</p></div>
-        <div class="wab-pil"><span class="n">02</span><h3>We customise</h3><p>Some guests want the most unique properties; others would rather spend on attractions than hotels. Your itinerary follows your preferences and interests.</p></div>
-        <div class="wab-pil"><span class="n">03</span><h3>We stay with you</h3><p>While you travel, we guide you through each place and are on the phone whenever you need us.</p></div>
-      </div>
     </div></section>
 
     <section class="wab-end"><div class="wab-wrap">
       <div>
         <span class="wab-eyebrow">The Person Behind It</span>
-        <h2>Your satisfaction <em>is the business</em></h2>
-        <p>I am Harsha Sannapureddy, the founder of WanderEase. If you ever need help on a trip, you will reach a real person, and I want you to come home glad that you chose us.</p>
+        <h2>Your delight <em>is the business</em></h2>
+        <p>I am Harsha Sannapureddy, the founder of WanderEase. Whenever you need us on a journey, a real person will answer, and my wish is that you return home glad you chose us.</p>
         <button class="wab-btn" onclick="openModal()">Plan a journey</button>
       </div>
       <aside class="wab-card">
