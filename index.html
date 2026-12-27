@@ -5535,14 +5535,25 @@ function _oldShowMonth(m){
     #aboutPage .wab-num:nth-child(-n+2){border-bottom:1px solid var(--line)}
   }
   @media(max-width:520px){#aboutPage .wab-grid{grid-template-columns:1fr}}
-  </style>
+  /* v2 copy layout */
+  #aboutPage .wab-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,56px);border-top:0}
+  #aboutPage .wab-pil{margin:0;border-right:0;border-top:1px solid var(--ink);padding:26px 0 44px}
+  #aboutPage .wab-pil .n{margin-bottom:22px}
+  #aboutPage .wab-how{background:var(--soft);border-top:1px solid var(--line);padding:clamp(64px,8vw,104px) 0}
+  #aboutPage .wab-how header{max-width:620px;margin-bottom:clamp(30px,4vw,52px)}
+  #aboutPage .wab-how h2{font-size:clamp(34px,3.8vw,54px);line-height:1.1;margin-top:22px}
+  #aboutPage .wab-how h2 em{font-style:italic;color:#4A6B8F}
+  #aboutPage .wab-how .wab-pil{padding-bottom:6px}
+  @media(max-width:860px){#aboutPage .wab-grid{grid-template-columns:1fr 1fr}#aboutPage .wab-pil{border-bottom:0;padding-right:0}}
+  @media(max-width:520px){#aboutPage .wab-grid{grid-template-columns:1fr}}
+    </style>
   <div class="wab">
 
     <section class="wab-hero"><div class="wab-wrap">
       <div>
         <span class="wab-eyebrow">About WanderEase</span>
-        <h1>A traveller&rsquo;s vision.<em>A world without limits.</em></h1>
-        <p class="wab-lede">WanderEase is a luxury travel concierge from Hyderabad, built by a traveller for travellers who want to understand a place, not just see it.</p>
+        <h1>Travel you will never regret choosing.<em>The best value, always.</em></h1>
+        <p class="wab-lede">WanderEase exists so that every guest gets the best experience their budget can buy, and misses nothing important along the way.</p>
         <div class="wab-sign"><i></i><div><b>Harsha</b><span>Founder &amp; Director</span></div></div>
       </div>
       <div class="wab-photo">
@@ -5552,43 +5563,46 @@ function _oldShowMonth(m){
     </div></section>
 
     <section class="wab-story"><div class="wab-wrap">
-      <div><span class="wab-eyebrow">Our Story</span><h2>It began in <em>Hyderabad</em></h2></div>
+      <div><span class="wab-eyebrow">Why I Started WanderEase</span><h2>Because travel companies <em>can do better</em></h2></div>
       <div class="wab-body">
-        <p>It started with a simple, stubborn belief &mdash; that travel should be genuinely experienced, not just photographed. Growing up in Hyderabad and travelling extensively through my undergraduate years, I watched fellow travellers rush from landmark to landmark, ticking boxes, chasing trends, missing the soul of every place they visited.</p>
-        <p>I wanted something different. I wanted to understand destinations deeply &mdash; their culture, their rhythms, their hidden corners. So I researched obsessively, built relationships with local experts, and stayed in places most agencies had never heard of.</p>
-        <p>In 2024, I founded WanderEase with one mission: to bring that depth of experience to Indian travellers. We began with the rich cultures of Asia and have since expanded to over 50 countries. Today, if you can dream of a destination &mdash; we can curate it.</p>
+        <p>I looked closely at how many travel companies work. When a guest had a problem on a trip, nobody was available to solve it straight away. You had to raise a complaint first, wait for it to be assigned to someone, and then follow up again and again until it was sorted.</p>
+        <p>The itineraries were the same for every traveller, whatever their mindset or interests. Changing one meant unexpected changes in price. And nowhere was there a promise that you would be satisfied.</p>
+        <p>I started WanderEase to do it differently: to give every guest the best possible experience in their price range, so that they feel happy they chose us and never regret it.</p>
+      </div>
+    </div></section>
+
+    <section class="wab-phil"><div class="wab-wrap">
+      <header><span class="wab-eyebrow">Our Promises</span><h2>What you can <em>count on</em></h2></header>
+      <div class="wab-grid">
+        <div class="wab-pil"><span class="n">I</span><h3>A real person, any hour</h3><p>Our concierge is available 24&times;7, and every call is taken by a real person. No AI, no bots, at any time of day or night.</p></div>
+        <div class="wab-pil"><span class="n">II</span><h3>Problems solved immediately</h3><p>If something goes wrong on your trip, you reach someone straight away. You never raise a complaint first, wait for a case to be assigned, or chase repeated follow-ups.</p></div>
+        <div class="wab-pil"><span class="n">III</span><h3>An itinerary that bends</h3><p>Change your itinerary whenever you want. It is built around you, and changes are never met with unexpected jumps in price.</p></div>
+        <div class="wab-pil"><span class="n">IV</span><h3>Pay 25% on your last day</h3><p>If you choose, you pay the final 25% on the last day of your trip. It is how we make sure you are satisfied before you pay in full.</p></div>
+        <div class="wab-pil"><span class="n">V</span><h3>Planned around you</h3><p>Before we plan anything, we talk about the place and about you: adventurous or relaxed, unique stays or more attractions, and where you would rather spend.</p></div>
+        <div class="wab-pil"><span class="n">VI</span><h3>Know the place</h3><p>We give you complete knowledge of each destination while you travel, so nothing important is missed.</p></div>
       </div>
     </div></section>
 
     <section class="wab-quote"><div class="wab-wrap">
       <span class="wab-mark">&ldquo;</span>
-      <q>Most people travel to take pictures. I want you to travel to collect memories that no photograph can ever hold.</q>
+      <q>Making a profit is secondary. Your satisfaction and the value you get for your money come first.</q>
       <span class="wab-by">Harsha &middot; Founder &amp; Director</span>
     </div></section>
 
-    <section class="wab-phil"><div class="wab-wrap">
-      <header><span class="wab-eyebrow">What Drives Us</span><h2>Our <em>philosophy</em></h2></header>
+    <section class="wab-how"><div class="wab-wrap">
+      <header><span class="wab-eyebrow">How We Plan Your Journey</span><h2>A conversation <em>first</em></h2></header>
       <div class="wab-grid">
-        <div class="wab-pil"><span class="n">I</span><h3>Genuine experience</h3><p>We build itineraries around what is meaningful, not what is popular &mdash; researched deeply and designed entirely around you.</p></div>
-        <div class="wab-pil"><span class="n">II</span><h3>Local intelligence</h3><p>50+ countries, on-ground expertise and years of research &mdash; giving you access to experiences most travellers never discover.</p></div>
-        <div class="wab-pil"><span class="n">III</span><h3>24&times;7 commitment</h3><p>A real person available any hour &mdash; before your journey, during it and long after you return home. Because we never clock off.</p></div>
-        <div class="wab-pil"><span class="n">IV</span><h3>Flexible &amp; transparent</h3><p>No rigid packages, no hidden fees. Plans change &mdash; and we adapt so your journey always feels right, never forced.</p></div>
+        <div class="wab-pil"><span class="n">01</span><h3>We talk</h3><p>We discuss the destination with you and ask what kind of traveller you are, so we understand what you want from the trip.</p></div>
+        <div class="wab-pil"><span class="n">02</span><h3>We customise</h3><p>Some guests want the most unique properties; others would rather spend on attractions than hotels. Your itinerary follows your preferences and interests.</p></div>
+        <div class="wab-pil"><span class="n">03</span><h3>We stay with you</h3><p>While you travel, we guide you through each place and are on the phone whenever you need us.</p></div>
       </div>
-    </div></section>
-
-    <section class="wab-nums"><div class="wab-wrap">
-      <div class="wab-num"><b>50+</b><span>Countries</span></div>
-      <div class="wab-num"><b>2024</b><span>Founded in Hyderabad</span></div>
-      <div class="wab-num"><b>24/7</b><span>Concierge support</span></div>
-      <div class="wab-num"><b>&infin;</b><span>Destinations on request</span></div>
     </div></section>
 
     <section class="wab-end"><div class="wab-wrap">
       <div>
         <span class="wab-eyebrow">The Person Behind It</span>
-        <h2>A traveller who builds <em>journeys</em></h2>
-        <p>I am not a travel agent in the conventional sense. I am a traveller who builds journeys for other travellers. Everything WanderEase recommends, I have either experienced personally or verified through trusted experts on the ground.</p>
-        <p>My promise is simple &mdash; when you travel with WanderEase, you will come back having genuinely understood a place. Not just seen it.</p>
+        <h2>Your satisfaction <em>is the business</em></h2>
+        <p>I am Harsha, the founder of WanderEase. If you ever need help on a trip, you will reach a real person, and I want you to come home glad that you chose us.</p>
         <button class="wab-btn" onclick="openModal()">Plan a journey</button>
       </div>
       <aside class="wab-card">
