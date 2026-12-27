@@ -5455,137 +5455,153 @@ function _oldShowMonth(m){
     <button onclick="openModal()" style="padding:9px 22px;background:#B8945A;color:#fff;border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase">Enquire</button>
   </div>
 
-  <!-- HERO -->
-  <div style="position:relative;width:100%;height:80vh;overflow:hidden;background:#1a1410">
-    
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.55) 100%)"></div>
-    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 48px">
-      <span style="display:block;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:20px;font-family:'Cormorant Garamond',serif">About WanderEase</span>
-      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5.5vw,72px);font-weight:400;color:#ffffff;line-height:1.1;margin:0;max-width:800px">A Traveller&rsquo;s Vision.<br><em style="font-style:italic;color:#B8945A">A World Without Limits.</em></h1>
-    </div>
-  </div>
+  <style id="abStyle">
+  #aboutPage .wab{--ink:#162C44;--text:#1E2A38;--mute:#6A7584;--line:#E2E6EB;--soft:#F5F7FA;font-family:'Jost','Avenir Next',Helvetica,Arial,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+  #aboutPage .wab *{box-sizing:border-box}
+  #aboutPage .wab-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(22px,4vw,52px)}
+  #aboutPage .wab-eyebrow{display:block;font-size:11.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+  #aboutPage .wab h1,#aboutPage .wab h2,#aboutPage .wab h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;color:var(--ink);margin:0}
+  #aboutPage .wab p{margin:0}
+  /* hero */
+  #aboutPage .wab-hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,100px)}
+  #aboutPage .wab-hero .wab-wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,6vw,96px);align-items:center}
+  #aboutPage .wab-hero h1{font-size:clamp(38px,4.4vw,66px);line-height:1.05;letter-spacing:-.01em;margin:26px 0 30px}
+  #aboutPage .wab-hero h1 em{display:block;font-style:italic;color:#4A6B8F}
+  #aboutPage .wab-lede{font-size:clamp(17px,1.35vw,19px);line-height:1.85;font-weight:300;color:#3B4858;max-width:520px}
+  #aboutPage .wab-sign{display:flex;align-items:center;gap:18px;margin-top:40px}
+  #aboutPage .wab-sign i{display:block;width:44px;height:1px;background:var(--ink)}
+  #aboutPage .wab-sign b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:400;color:var(--ink);line-height:1.1}
+  #aboutPage .wab-sign span{display:block;margin-top:6px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+  #aboutPage .wab-photo{position:relative;justify-self:end;width:100%;max-width:500px}
+  #aboutPage .wab-photo:before{content:'';position:absolute;inset:26px -26px -26px 26px;border:1px solid var(--ink);z-index:0}
+  #aboutPage .wab-photo figure{position:relative;z-index:1;margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+  #aboutPage .wab-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+  #aboutPage .wab-tag{position:absolute;z-index:2;left:-1px;bottom:34px;background:#fff;padding:14px 22px 14px 20px;border:1px solid var(--line);border-left:0;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);font-weight:500}
+  /* story */
+  #aboutPage .wab-story{border-top:1px solid var(--line);padding:clamp(60px,8vw,110px) 0}
+  #aboutPage .wab-story .wab-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+  #aboutPage .wab-story h2{font-size:clamp(34px,3.8vw,54px);line-height:1.1;margin-top:22px}
+  #aboutPage .wab-story h2 em{font-style:italic;color:#4A6B8F}
+  #aboutPage .wab-story .wab-body p{font-size:clamp(16.5px,1.25vw,18px);line-height:1.95;font-weight:300;color:#3B4858}
+  #aboutPage .wab-story .wab-body p+p{margin-top:22px}
+  /* quote */
+  #aboutPage .wab-quote{background:var(--ink);color:#fff;padding:clamp(64px,9vw,120px) 0;text-align:center}
+  #aboutPage .wab-quote q{display:block;quotes:none;max-width:900px;margin:0 auto;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(28px,3.6vw,52px);line-height:1.3;color:#fff}
+  #aboutPage .wab-quote .wab-mark{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:80px;line-height:.6;color:rgba(255,255,255,.28);margin-bottom:26px}
+  #aboutPage .wab-quote span.wab-by{display:block;margin-top:38px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+  /* pillars */
+  #aboutPage .wab-phil{padding:clamp(64px,8vw,112px) 0}
+  #aboutPage .wab-phil header{max-width:620px;margin-bottom:clamp(36px,5vw,64px)}
+  #aboutPage .wab-phil h2{font-size:clamp(34px,3.8vw,54px);line-height:1.1;margin-top:22px}
+  #aboutPage .wab-phil h2 em{font-style:italic;color:#4A6B8F}
+  #aboutPage .wab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+  #aboutPage .wab-pil{padding:34px 30px 40px 0;margin-right:30px;border-right:1px solid var(--line)}
+  #aboutPage .wab-pil:last-child{border-right:0;margin-right:0}
+  #aboutPage .wab-pil .n{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;letter-spacing:.2em;color:var(--mute);margin-bottom:30px}
+  #aboutPage .wab-pil h3{font-size:27px;line-height:1.15;margin-bottom:14px}
+  #aboutPage .wab-pil p{font-size:15px;line-height:1.85;font-weight:300;color:#4A5766}
+  /* numbers */
+  #aboutPage .wab-nums{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #aboutPage .wab-nums .wab-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #aboutPage .wab-num{padding:clamp(34px,4.5vw,58px) 10px;text-align:center;border-right:1px solid var(--line)}
+  #aboutPage .wab-num:last-child{border-right:0}
+  #aboutPage .wab-num b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(44px,5vw,68px);line-height:1;color:var(--ink)}
+  #aboutPage .wab-num span{display:block;margin-top:14px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+  /* promise + contact */
+  #aboutPage .wab-end{padding:clamp(64px,8vw,112px) 0}
+  #aboutPage .wab-end .wab-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:start}
+  #aboutPage .wab-end h2{font-size:clamp(34px,3.8vw,54px);line-height:1.1;margin:22px 0 28px}
+  #aboutPage .wab-end h2 em{font-style:italic;color:#4A6B8F}
+  #aboutPage .wab-end p{font-size:clamp(16.5px,1.25vw,18px);line-height:1.95;font-weight:300;color:#3B4858;max-width:560px}
+  #aboutPage .wab-end p+p{margin-top:20px}
+  #aboutPage .wab-card{background:var(--ink);color:#fff;padding:clamp(30px,3.4vw,46px)}
+  #aboutPage .wab-card .wab-eyebrow{color:rgba(255,255,255,.55)}
+  #aboutPage .wab-card h3{color:#fff;font-size:32px;margin:18px 0 26px;line-height:1.15}
+  #aboutPage .wab-card a{overflow-wrap:anywhere;display:block;color:#fff;text-decoration:none;font-size:16px;font-weight:300;letter-spacing:.02em;padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
+  #aboutPage .wab-card a span{display:block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px}
+  #aboutPage .wab-card a:hover{color:#BCD0E6}
+  #aboutPage .wab-btn{display:inline-block;margin-top:36px;padding:17px 38px;background:var(--ink);border:1px solid var(--ink);color:#fff;font-family:inherit;font-size:11.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+  #aboutPage .wab-btn:hover{background:#fff;color:var(--ink)}
+  #aboutPage .wab-card .wab-btn{background:#fff;color:var(--ink);border-color:#fff;margin-top:26px;width:100%;text-align:center}
+  #aboutPage .wab-card .wab-btn:hover{background:transparent;color:#fff}
+  #aboutPage .wab-foot{border-top:1px solid var(--line);padding:30px 0;text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+  @media(max-width:860px){
+    #aboutPage .wab-hero .wab-wrap,#aboutPage .wab-story .wab-wrap,#aboutPage .wab-end .wab-wrap{grid-template-columns:1fr}
+    #aboutPage .wab-photo{justify-self:center;max-width:380px;margin:10px 26px 26px 0;order:-1}
+    #aboutPage .wab-grid{grid-template-columns:1fr 1fr}
+    #aboutPage .wab-pil{margin-right:0;padding-right:20px;border-right:0;border-bottom:1px solid var(--line)}
+    #aboutPage .wab-nums .wab-wrap{grid-template-columns:1fr 1fr}
+    #aboutPage .wab-num:nth-child(2){border-right:0}
+    #aboutPage .wab-num:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  }
+  @media(max-width:520px){#aboutPage .wab-grid{grid-template-columns:1fr}}
+  </style>
+  <div class="wab">
 
-  <!-- STORY SECTION -->
-  <div style="background:#FFFFFF;padding:88px 52px">
-    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start">
-
-      <!-- Founder image -->
-      <div style="position:relative;overflow:hidden;min-height:560px;">
-        <!-- Cinematic photo -->
-        
-        <!-- Subtle label overlay at bottom -->
-        <div style="position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(to top,rgba(26,20,16,.75) 0%,transparent 100%)">
-          <div style="font-size:8px;letter-spacing:4px;text-transform:uppercase;color:#B8945A;margin-bottom:4px">Founder &amp; Director</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;color:#fff;letter-spacing:1px">Harsha</div>
-        </div>
-      </div>
-
-      <!-- Story text -->
+    <section class="wab-hero"><div class="wab-wrap">
       <div>
-        <span style="display:block;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:#B8945A;margin-bottom:20px">Our Story</span>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,44px);font-weight:400;color:#1a1410;line-height:1.2;margin:0 0 28px">Our Journey<br>Began in Hyderabad</h2>
-        <p style="font-size:14px;line-height:2;color:#4a4038;font-weight:300;margin:0 0 20px">It started with a simple, stubborn belief — that travel should be genuinely experienced, not just photographed. Growing up in Hyderabad and travelling extensively through my undergraduate years, I watched fellow travellers rush from landmark to landmark, ticking boxes, chasing trends, missing the soul of every place they visited.</p>
-        <p style="font-size:14px;line-height:2;color:#4a4038;font-weight:300;margin:0 0 20px">I wanted something different. I wanted to understand destinations deeply — their culture, their rhythms, their hidden corners. So I researched obsessively, built relationships with local experts, and stayed in places most agencies had never heard of.</p>
-        <p style="font-size:14px;line-height:2;color:#4a4038;font-weight:300;margin:0">Three years ago, I founded WanderEase with one mission: to bring that depth of experience to Indian travellers. We began with the rich cultures of Asia and have since expanded to over 50 countries. Today, if you can dream of a destination — we can curate it.</p>
+        <span class="wab-eyebrow">About WanderEase</span>
+        <h1>A traveller&rsquo;s vision.<em>A world without limits.</em></h1>
+        <p class="wab-lede">WanderEase is a luxury travel concierge from Hyderabad, built by a traveller for travellers who want to understand a place, not just see it.</p>
+        <div class="wab-sign"><i></i><div><b>Harsha</b><span>Founder &amp; Director</span></div></div>
       </div>
-    </div>
-  </div>
+      <div class="wab-photo">
+        <figure><img src="assets/founder-harsha.webp" alt="Harsha, Founder and Director of WanderEase" decoding="async"></figure>
+        <div class="wab-tag">Founder &amp; Director</div>
+      </div>
+    </div></section>
 
-  <!-- QUOTE -->
-  <div style="background:#1a1410;padding:clamp(48px,7vw,80px) clamp(20px,5vw,80px);text-align:center">
-    <div style="max-width:720px;margin:0 auto">
-      <div style="font-family:'Cormorant Garamond',serif;font-size:52px;color:rgba(184,148,90,.2);line-height:.8;margin-bottom:20px">&ldquo;</div>
-      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.5vw,30px);font-style:italic;font-weight:300;color:#ffffff;line-height:1.65;margin:0 0 28px">Most people travel to take pictures. I want you to travel to collect memories that no photograph can ever hold.</p>
-      <span style="font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#B8945A">— Harsha, Founder &amp; Director</span>
-    </div>
-  </div>
+    <section class="wab-story"><div class="wab-wrap">
+      <div><span class="wab-eyebrow">Our Story</span><h2>It began in <em>Hyderabad</em></h2></div>
+      <div class="wab-body">
+        <p>It started with a simple, stubborn belief &mdash; that travel should be genuinely experienced, not just photographed. Growing up in Hyderabad and travelling extensively through my undergraduate years, I watched fellow travellers rush from landmark to landmark, ticking boxes, chasing trends, missing the soul of every place they visited.</p>
+        <p>I wanted something different. I wanted to understand destinations deeply &mdash; their culture, their rhythms, their hidden corners. So I researched obsessively, built relationships with local experts, and stayed in places most agencies had never heard of.</p>
+        <p>In 2024, I founded WanderEase with one mission: to bring that depth of experience to Indian travellers. We began with the rich cultures of Asia and have since expanded to over 50 countries. Today, if you can dream of a destination &mdash; we can curate it.</p>
+      </div>
+    </div></section>
 
-  <!-- PHILOSOPHY PILLARS -->
-  <div style="background:#FFFFFF;padding:88px 52px">
-    <div style="max-width:1160px;margin:0 auto">
-      <div style="text-align:center;margin-bottom:60px">
-        <span style="display:block;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:#B8945A;margin-bottom:14px">What Drives Us</span>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,44px);font-weight:400;color:#1a1410;margin:0">Our <em style="font-style:italic;color:#6B6560">Philosophy</em></h2>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(26,20,16,.1)">
-        <div style="background:#FFFFFF;padding:44px 28px">
-          <div style="font-size:26px;margin-bottom:18px;color:#B8945A">&#9670;</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#1a1410;margin-bottom:12px;line-height:1.3">Genuine Experience</div>
-          <p style="font-size:12px;line-height:1.9;color:#6B6560;font-weight:400;margin:0">We build itineraries around what is meaningful, not what is popular — researched deeply and designed entirely around you.</p>
-        </div>
-        <div style="background:#FFFFFF;padding:44px 28px">
-          <div style="font-size:26px;margin-bottom:18px;color:#B8945A">&#127758;</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#1a1410;margin-bottom:12px;line-height:1.3">Local Intelligence</div>
-          <p style="font-size:12px;line-height:1.9;color:#6B6560;font-weight:400;margin:0">50+ countries, on-ground expertise and years of research — giving you access to experiences most travellers never discover.</p>
-        </div>
-        <div style="background:#FFFFFF;padding:44px 28px">
-          <div style="font-size:26px;margin-bottom:18px;color:#B8945A">&#128222;</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#1a1410;margin-bottom:12px;line-height:1.3">24 &times; 7 Commitment</div>
-          <p style="font-size:12px;line-height:1.9;color:#6B6560;font-weight:400;margin:0">A real person available any hour — before your journey, during it and long after you return home. Because we never clock off.</p>
-        </div>
-        <div style="background:#FFFFFF;padding:44px 28px">
-          <div style="font-size:26px;margin-bottom:18px;color:#B8945A">&#9878;</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#1a1410;margin-bottom:12px;line-height:1.3">Flexible &amp; Transparent</div>
-          <p style="font-size:12px;line-height:1.9;color:#6B6560;font-weight:400;margin:0">No rigid packages, no hidden fees. Plans change — and we adapt so your journey always feels right, never forced.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+    <section class="wab-quote"><div class="wab-wrap">
+      <span class="wab-mark">&ldquo;</span>
+      <q>Most people travel to take pictures. I want you to travel to collect memories that no photograph can ever hold.</q>
+      <span class="wab-by">Harsha &middot; Founder &amp; Director</span>
+    </div></section>
 
-  <!-- STATS BAR -->
-  <div style="background:#1a1410">
-    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.06)">
-      <div style="padding:52px 36px;text-align:center;border-right:1px solid rgba(255,255,255,.06)">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:400;color:#B8945A;line-height:1;margin-bottom:10px">50+</div>
-        <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)">Countries</div>
+    <section class="wab-phil"><div class="wab-wrap">
+      <header><span class="wab-eyebrow">What Drives Us</span><h2>Our <em>philosophy</em></h2></header>
+      <div class="wab-grid">
+        <div class="wab-pil"><span class="n">I</span><h3>Genuine experience</h3><p>We build itineraries around what is meaningful, not what is popular &mdash; researched deeply and designed entirely around you.</p></div>
+        <div class="wab-pil"><span class="n">II</span><h3>Local intelligence</h3><p>50+ countries, on-ground expertise and years of research &mdash; giving you access to experiences most travellers never discover.</p></div>
+        <div class="wab-pil"><span class="n">III</span><h3>24&times;7 commitment</h3><p>A real person available any hour &mdash; before your journey, during it and long after you return home. Because we never clock off.</p></div>
+        <div class="wab-pil"><span class="n">IV</span><h3>Flexible &amp; transparent</h3><p>No rigid packages, no hidden fees. Plans change &mdash; and we adapt so your journey always feels right, never forced.</p></div>
       </div>
-      <div style="padding:52px 36px;text-align:center;border-right:1px solid rgba(255,255,255,.06)">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:400;color:#B8945A;line-height:1;margin-bottom:10px">3+</div>
-        <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)">Years of Expertise</div>
-      </div>
-      <div style="padding:52px 36px;text-align:center;border-right:1px solid rgba(255,255,255,.06)">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:400;color:#B8945A;line-height:1;margin-bottom:10px">24/7</div>
-        <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)">Concierge Support</div>
-      </div>
-      <div style="padding:52px 36px;text-align:center">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:400;color:#B8945A;line-height:1;margin-bottom:10px">&#8734;</div>
-        <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)">Destinations on Request</div>
-      </div>
-    </div>
-  </div>
+    </div></section>
 
-  <!-- FOUNDER -->
-  <div style="background:#FFFFFF;padding:88px 52px">
-    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:start">
+    <section class="wab-nums"><div class="wab-wrap">
+      <div class="wab-num"><b>50+</b><span>Countries</span></div>
+      <div class="wab-num"><b>2024</b><span>Founded in Hyderabad</span></div>
+      <div class="wab-num"><b>24/7</b><span>Concierge support</span></div>
+      <div class="wab-num"><b>&infin;</b><span>Destinations on request</span></div>
+    </div></section>
+
+    <section class="wab-end"><div class="wab-wrap">
       <div>
-        <span style="display:block;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:#B8945A;margin-bottom:20px">The Person Behind It</span>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,40px);font-weight:400;color:#1a1410;margin:0 0 6px;line-height:1.2">Harsha</h2>
-        <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#6B6560;margin-bottom:28px">Director &amp; Founder, WanderEase</div>
-        <p style="font-size:14px;line-height:2;color:#4a4038;font-weight:300;margin:0 0 20px">I am not a travel agent in the conventional sense. I am a traveller who builds journeys for other travellers. Everything WanderEase recommends, I have either experienced personally or verified through trusted experts on the ground.</p>
-        <p style="font-size:14px;line-height:2;color:#4a4038;font-weight:300;margin:0 0 32px">My promise is simple — when you travel with WanderEase, you will come back having genuinely understood a place. Not just seen it.</p>
-        <button onclick="openModal()" style="display:inline-flex;align-items:center;gap:10px;padding:14px 34px;background:#1a1410;border:none;color:#fff;font-size:9px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:inherit;transition:background .25s" onmouseover="this.style.background='#B8945A'" onmouseout="this.style.background='#1a1410'">&#9670;&nbsp; Plan a Journey</button>
+        <span class="wab-eyebrow">The Person Behind It</span>
+        <h2>A traveller who builds <em>journeys</em></h2>
+        <p>I am not a travel agent in the conventional sense. I am a traveller who builds journeys for other travellers. Everything WanderEase recommends, I have either experienced personally or verified through trusted experts on the ground.</p>
+        <p>My promise is simple &mdash; when you travel with WanderEase, you will come back having genuinely understood a place. Not just seen it.</p>
+        <button class="wab-btn" onclick="openModal()">Plan a journey</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:0">
-        <div style="background:#FFFFFF;padding:36px;border:1px solid #E3E7EC;border-left:3px solid #B8945A;margin-bottom:0">
-          <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;font-weight:300;color:#1a1410;line-height:1.65;margin:0 0 16px">&ldquo;I started with a single belief — every destination has a soul, and the best travel experiences let you find it.&rdquo;</p>
-          <span style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#B8945A">— Harsha, Hyderabad</span>
-        </div>
-        <div style="background:#1a1410;padding:32px 36px">
-          <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:18px">Contact WanderEase</div>
-          <a href="mailto:bookings@wanderease.com" style="display:block;font-size:13px;color:rgba(255,255,255,.6);font-weight:300;margin-bottom:10px;text-decoration:none" onmouseover="this.style.color='#B8945A'" onmouseout="this.style.color='rgba(255,255,255,.6)'">bookings@wanderease.com</a>
-          <a href="tel:+919515855855" style="display:block;font-size:13px;color:rgba(255,255,255,.6);font-weight:300;text-decoration:none" onmouseover="this.style.color='#B8945A'" onmouseout="this.style.color='rgba(255,255,255,.6)'">+91 9515 855 855</a>
-        </div>
-      </div>
-    </div>
-  </div>
+      <aside class="wab-card">
+        <span class="wab-eyebrow">Get in touch</span>
+        <h3>Tell us where you want to go. We will handle everything else.</h3>
+        <a href="mailto:bookings@wanderease.com"><span>Email</span>bookings@wanderease.com</a>
+        <a href="tel:+919515855855"><span>Phone</span>+91 9515 855 855</a>
+        <button class="wab-btn" onclick="openModal()">Plan my journey</button>
+      </aside>
+    </div></section>
 
-  <!-- CTA STRIP -->
-  <div style="background:#B8945A;padding:clamp(36px,6vw,64px) clamp(20px,5vw,80px);text-align:center">
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,40px);font-weight:400;color:#fff;margin:0 0 14px;line-height:1.2">Ready to experience the world differently?</h2>
-    <p style="font-size:13px;color:rgba(255,255,255,.8);max-width:460px;margin:0 auto 32px;line-height:1.85;font-weight:300">Tell us where you want to go. We will handle everything else.</p>
-    <button onclick="openModal()" style="padding:14px 44px;background:#fff;border:none;color:#1a1410;font-size:9px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:inherit;font-weight:600;transition:all .25s" onmouseover="this.style.background='#1a1410';this.style.color='#fff'" onmouseout="this.style.background='#fff';this.style.color='#1a1410'">Plan My Journey &nbsp;&#8594;</button>
+    <div class="wab-foot">WanderEase &middot; Hyderabad</div>
   </div>
-
 </div>
 <script>
 
