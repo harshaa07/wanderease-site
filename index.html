@@ -5464,8 +5464,6 @@ function _oldShowMonth(m){
   #aboutPage .wab p{margin:0}
   #aboutPage .wab h2{font-size:clamp(34px,3.8vw,54px);line-height:1.1;margin-top:22px}
   #aboutPage .wab h2 em{font-style:italic;color:var(--acc)}
-  #aboutPage .wab-orn{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--mute);font-size:9px;letter-spacing:.4em}
-  #aboutPage .wab-orn:before,#aboutPage .wab-orn:after{content:'';width:64px;height:1px;background:var(--line)}
   /* story hero */
   #aboutPage .wab-hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,100px)}
   #aboutPage .wab-hero .wab-wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,6vw,96px);align-items:center}
@@ -5478,36 +5476,9 @@ function _oldShowMonth(m){
   #aboutPage .wab-photo figure{position:relative;z-index:1;margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
   #aboutPage .wab-photo img{width:100%;height:100%;object-fit:cover;display:block}
   /* difference */
-  #aboutPage .wab-dif{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(64px,8vw,110px) 0}
-  #aboutPage .wab-dif header{max-width:640px;margin-bottom:clamp(30px,4vw,56px)}
-  #aboutPage .wab-dif header p{font-size:clamp(16.5px,1.25vw,18px);line-height:1.9;font-weight:300;color:#3B4858;margin-top:20px}
-  #aboutPage .wab-tab{border-top:1px solid var(--ink)}
-  #aboutPage .wab-tabh,#aboutPage .wab-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
-  #aboutPage .wab-tabh{padding:18px 0;border-bottom:1px solid var(--line);font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
-  #aboutPage .wab-tabh span:last-child{color:var(--ink)}
-  #aboutPage .wab-row{padding:28px 0;border-bottom:1px solid var(--line)}
-  #aboutPage .wab-row h3{font-size:clamp(22px,2vw,28px);line-height:1.2}
-  #aboutPage .wab-row p{font-size:16px;line-height:1.8;font-weight:300}
-  #aboutPage .wab-row .el{color:var(--mute)}
-  #aboutPage .wab-row .we{color:var(--ink);font-weight:400}
-  #aboutPage .wab-row p:before{display:none;content:attr(data-l);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;margin-bottom:6px;color:var(--mute)}
   /* promises */
   #aboutPage .wab-phil{padding:clamp(64px,8vw,112px) 0}
   #aboutPage .wab-phil header{max-width:720px;margin-bottom:clamp(40px,5vw,72px)}
-  #aboutPage .wab-ch{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center;padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--line)}
-  #aboutPage .wab-ch:first-of-type{border-top:1px solid var(--ink)}
-  #aboutPage .wab-ch.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-  #aboutPage .wab-ch.rev .wab-chimg{order:2;justify-self:end}
-  #aboutPage .wab-chimg{position:relative;margin:0;aspect-ratio:1/1;max-width:460px;width:100%}
-  #aboutPage .wab-chimg:before{content:'';position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--ink);z-index:0}
-  #aboutPage .wab-ch.rev .wab-chimg:before{inset:18px 18px -18px -18px}
-  #aboutPage .wab-chimg img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
-  #aboutPage .wab-chh{font-size:clamp(30px,3.2vw,44px);line-height:1.12;margin:16px 0 8px}
-  #aboutPage .wab-pr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px;padding:24px 0;border-top:1px solid var(--line);margin-top:6px}
-  #aboutPage .wab-pr:first-of-type{margin-top:22px}
-  #aboutPage .wab-pr .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;letter-spacing:.14em;color:var(--acc);padding-top:5px}
-  #aboutPage .wab-pr h3{font-size:clamp(23px,2vw,28px);line-height:1.2;margin-bottom:9px}
-  #aboutPage .wab-pr p{font-size:16px;line-height:1.85;font-weight:300;color:#3B4858;max-width:520px}
   /* founder */
   #aboutPage .wab-founder{background:var(--soft);border-top:1px solid var(--line);padding:clamp(64px,8vw,112px) 0}
   #aboutPage .wab-founder .wab-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,96px);align-items:center}
@@ -5522,12 +5493,6 @@ function _oldShowMonth(m){
   #aboutPage .wab-sign b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:400;color:var(--ink);line-height:1.1}
   #aboutPage .wab-sign span{display:block;margin-top:6px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
   /* in brief */
-  #aboutPage .wab-brief{padding:clamp(56px,7vw,96px) 0 clamp(36px,5vw,64px);text-align:center}
-  #aboutPage .wab-brief .wab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(30px,4vw,52px);border-top:1px solid var(--ink)}
-  #aboutPage .wab-num{padding:clamp(28px,3.6vw,46px) 14px;border-right:1px solid var(--line)}
-  #aboutPage .wab-num:last-child{border-right:0}
-  #aboutPage .wab-num b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(32px,3.4vw,48px);line-height:1;color:var(--ink)}
-  #aboutPage .wab-num span{display:block;margin-top:14px;font-size:12px;line-height:1.7;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
   /* pledge */
   #aboutPage .wab-trust{background:var(--ink);color:#fff;text-align:center;padding:clamp(72px,10vw,130px) 0}
   #aboutPage .wab-trust .wab-eyebrow{color:rgba(255,255,255,.6)}
@@ -5546,74 +5511,56 @@ function _oldShowMonth(m){
   #aboutPage .wab-btn{display:block;margin-top:26px;width:100%;padding:17px 38px;background:#fff;border:1px solid #fff;color:var(--ink);font-family:inherit;font-size:11.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
   #aboutPage .wab-btn:hover{background:transparent;color:#fff}
   #aboutPage .wab-foot{border-top:1px solid var(--line);padding:30px 0;text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+  #aboutPage .wab-phil{padding:clamp(64px,8vw,110px) 0}
+  #aboutPage .wab-phil header{text-align:center;max-width:680px;margin:0 auto}
+  #aboutPage .wab-pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,60px);margin-top:clamp(34px,4.5vw,60px)}
+  #aboutPage .wab-pil{border-top:1px solid var(--ink);padding:26px 0 40px}
+  #aboutPage .wab-pil .n{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;letter-spacing:.2em;color:var(--acc);margin-bottom:18px}
+  #aboutPage .wab-pil h3{font-size:clamp(24px,2.1vw,30px);line-height:1.2;margin-bottom:12px}
+  #aboutPage .wab-pil p{font-size:16px;line-height:1.85;font-weight:300;color:#3B4858}
   @media(max-width:860px){
-    #aboutPage .wab-hero .wab-wrap,#aboutPage .wab-founder .wab-wrap,#aboutPage .wab-ch,#aboutPage .wab-ch.rev{grid-template-columns:1fr}
     #aboutPage .wab-photo{justify-self:center;max-width:360px;margin:10px 26px 26px 0;order:-1}
-    #aboutPage .wab-ch.rev .wab-chimg{order:0;justify-self:start}
-    #aboutPage .wab-chimg{max-width:340px;margin:0 18px 18px 0}
     #aboutPage .wab-fphoto{margin:0 20px 20px 0;max-width:340px}
-    #aboutPage .wab-tabh{display:none}
-    #aboutPage .wab-row{grid-template-columns:1fr;gap:12px}
-    #aboutPage .wab-row p:before{display:block}
-    #aboutPage .wab-brief .wab-grid{grid-template-columns:1fr 1fr}
-    #aboutPage .wab-num:nth-child(2){border-right:0}
-    #aboutPage .wab-num:nth-child(-n+2){border-bottom:1px solid var(--line)}
   }
+  @media(max-width:520px){#aboutPage .wab-pgrid{grid-template-columns:1fr}}
   </style>
   <div class="wab">
 
     <section class="wab-hero"><div class="wab-wrap">
       <div>
-        <span class="wab-eyebrow">Our Story</span>
+        <span class="wab-eyebrow">About WanderEase</span>
         <h1>Born of a love for travel.<em>Built on trust.</em></h1>
-        <p class="wab-lede">WanderEase was founded in Hyderabad in 2024, out of a deep passion for travel and a simple belief: that a journey should feel effortless, and that no guest should ever be left alone with a problem.</p>
-        <p class="wab-more">Its founder, Harsha Sannapureddy, looked closely at how many travel companies work and found the same disappointments again and again. When something went wrong, no one was there. Itineraries were fixed, and identical for every traveller. Any change brought a change in price. And there was never an assurance that you would return home content. WanderEase was created to be the difference.</p>
+        <p class="wab-lede">WanderEase was founded in Hyderabad in 2024, out of a deep passion for travel. Our belief is simple: a journey should feel effortless, and no guest should ever be left alone with a problem.</p>
+        <p class="wab-more">We design every journey around the traveller, and we stand beside you from the first call to the final day.</p>
       </div>
       <div class="wab-photo">
         <figure><img src="https://images.pexels.com/photos/6775318/pexels-photo-6775318.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:50% 60%" alt="A traveller standing at a mountain viewpoint at dawn" decoding="async"></figure>
       </div>
     </div></section>
 
-    <section class="wab-dif"><div class="wab-wrap">
-      <header>
-        <span class="wab-eyebrow">The WanderEase Difference</span>
-        <h2>What we do <em>differently</em></h2>
-        <p>Four things that matter most to a traveller, and how we have chosen to treat each of them.</p>
-      </header>
-      <div class="wab-tab">
-        <div class="wab-tabh"><span></span><span>Too often, elsewhere</span><span>At WanderEase</span></div>
-        <div class="wab-row"><h3>When something goes wrong</h3><p class="el" data-l="Too often, elsewhere">A complaint to lodge, a case to be assigned, and repeated follow-ups before it is resolved.</p><p class="we" data-l="At WanderEase">A real person answers at once, and the matter is resolved there and then.</p></div>
-        <div class="wab-row"><h3>Your itinerary</h3><p class="el" data-l="Too often, elsewhere">One plan, the same for every kind of traveller, and difficult to alter.</p><p class="we" data-l="At WanderEase">Composed around your temperament and taste, and amended whenever you wish.</p></div>
-        <div class="wab-row"><h3>When plans change</h3><p class="el" data-l="Too often, elsewhere">Changes bring unexplained differences in price.</p><p class="we" data-l="At WanderEase">No unexpected change in price, whenever you amend your journey.</p></div>
-        <div class="wab-row"><h3>Your satisfaction</h3><p class="el" data-l="Too often, elsewhere">No assurance that you will be happy at the end.</p><p class="we" data-l="At WanderEase">Retain the final 25% until the last day of your journey, and settle it only when delighted.</p></div>
+    <section class="wab-founder"><div class="wab-wrap">
+      <figure class="wab-fphoto"><img src="assets/founder-harsha.webp" alt="Harsha Sannapureddy, Founder and Director of WanderEase" decoding="async"></figure>
+      <div class="wab-fletter">
+        <span class="wab-eyebrow">A Word from the Founder</span>
+        <h2>A promise <em>from me</em></h2>
+        <p>Trust is hard to earn in travel. I began WanderEase so that no guest would ever feel unheard, unsure or unsettled on a journey.</p>
+        <p>Every promise that follows is made personally, and kept. My wish is simple: that you return home glad you chose us, and that you choose us again.</p>
+        <div class="wab-sign"><i></i><div><b>Harsha Sannapureddy</b><span>Founder &amp; Director</span></div></div>
       </div>
     </div></section>
 
     <section class="wab-phil"><div class="wab-wrap">
       <header>
         <span class="wab-eyebrow">Our Promises</span>
-        <h2>Six promises, <em>kept from the first call to the final day</em></h2>
-      </header><div class="wab-ch"><figure class="wab-chimg"><img src="https://images.pexels.com/photos/7368310/pexels-photo-7368310.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:50% 55%" alt="Hands planning a journey over a world map, with a hat and tickets" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">Before You Depart</span><h3 class="wab-chh">Knowledge and design</h3><div class="wab-pr"><span class="n">I</span><div><h3>Knowledge of Every Destination</h3><p>Before a single day is planned, we introduce you to your destination: its character, its seasons, its treasures. You arrive well informed, and nothing of importance passes you by.</p></div></div><div class="wab-pr"><span class="n">II</span><div><h3>A Journey Composed for You</h3><p>Adventurer or contemplative wanderer, collector of rare residences or devotee of great sights. We ask, we listen, and we compose every day around your temperament and the way you wish to spend.</p></div></div></div></div><div class="wab-ch rev"><figure class="wab-chimg"><img src="https://images.pexels.com/photos/8869354/pexels-photo-8869354.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:50% 55%" alt="A couple studying a map together" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">As Your Plans Evolve</span><h3 class="wab-chh">An itinerary that yields to you</h3><div class="wab-pr"><span class="n">III</span><div><h3>Amended at Your Pleasure</h3><p>Your journey is never set in stone. Change it whenever you wish, and never be met with an unexpected change in price.</p></div></div></div></div><div class="wab-ch"><figure class="wab-chimg"><img src="https://images.pexels.com/photos/8101312/pexels-photo-8101312.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:50% 28%" alt="A smiling concierge with a headset, ready to help" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">Wherever You Are</span><h3 class="wab-chh">Always within reach</h3><div class="wab-pr"><span class="n">IV</span><div><h3>A Concierge by Day and by Night</h3><p>Around the clock, every day of the year, a person answers your call. Never a machine.</p></div></div><div class="wab-pr"><span class="n">V</span><div><h3>Resolved at Once</h3><p>No complaint to lodge, no case to assign, no follow-up to chase. Reach us, and the matter is attended to there and then.</p></div></div></div></div><div class="wab-ch rev"><figure class="wab-chimg"><img src="https://images.pexels.com/photos/3756158/pexels-photo-3756158.jpeg?auto=compress&cs=tinysrgb&w=900" style="object-position:50% 62%" alt="A couple with luggage arriving at a grand hotel" loading="lazy" decoding="async"></figure><div class="wab-chtx"><span class="wab-eyebrow">On Your Final Day</span><h3 class="wab-chh">Satisfaction, before settlement</h3><div class="wab-pr"><span class="n">VI</span><div><h3>Delight First, Payment After</h3><p>Should you wish, retain the final 25% until the last day of your journey, and settle it only when you are entirely delighted.</p></div></div></div></div></div></section>
-
-    <section class="wab-founder"><div class="wab-wrap">
-      <figure class="wab-fphoto"><img src="assets/founder-harsha.webp" alt="Harsha Sannapureddy, Founder and Director of WanderEase" loading="lazy" decoding="async"></figure>
-      <div class="wab-fletter">
-        <span class="wab-eyebrow">A Word from the Founder</span>
-        <h2>A promise <em>from me</em></h2>
-        <p>Trust is hard to earn in travel. I began WanderEase so that no guest would ever feel unheard, unsure or unsettled on a journey.</p>
-        <p>Every promise on this page is made personally, and kept. Whenever you need us, a real person will answer, and my wish is simple: that you return home glad you chose us, and that you choose us again.</p>
-        <div class="wab-sign"><i></i><div><b>Harsha Sannapureddy</b><span>Founder &amp; Director</span></div></div>
-      </div>
-    </div></section>
-
-    <section class="wab-brief"><div class="wab-wrap">
-      <div class="wab-orn">&#9670;</div>
-      <h2 style="margin-top:26px">In <em>brief</em></h2>
-      <div class="wab-grid">
-        <div class="wab-num"><b>24&times;7</b><span>A real person, never a machine</span></div>
-        <div class="wab-num"><b>Flexible</b><span>Amend your itinerary any time</span></div>
-        <div class="wab-num"><b>Transparent</b><span>No unexpected change in price</span></div>
-        <div class="wab-num"><b>25%</b><span>Payable on the last day</span></div>
+        <h2>Six promises, <em>kept to the final day</em></h2>
+      </header>
+      <div class="wab-pgrid">
+        <div class="wab-pil"><span class="n">I</span><h3>Know the Destination</h3><p>Before we plan, we introduce you to the place and its character, so nothing of importance is missed.</p></div>
+        <div class="wab-pil"><span class="n">II</span><h3>Composed for You</h3><p>Adventurous or unhurried, rare residences or great sights: your journey is shaped around you.</p></div>
+        <div class="wab-pil"><span class="n">III</span><h3>Amended at Your Pleasure</h3><p>Change your itinerary whenever you wish, with no unexpected change in price.</p></div>
+        <div class="wab-pil"><span class="n">IV</span><h3>A Concierge, Day and Night</h3><p>A real person answers at any hour. Never a machine.</p></div>
+        <div class="wab-pil"><span class="n">V</span><h3>Resolved at Once</h3><p>No complaint to raise, no follow-up to chase. We attend to it there and then.</p></div>
+        <div class="wab-pil"><span class="n">VI</span><h3>Delight First, Payment After</h3><p>Retain the final 25% until your last day, and settle it only when delighted.</p></div>
       </div>
     </div></section>
 
