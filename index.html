@@ -3470,6 +3470,31 @@ footer.ft2{background:linear-gradient(180deg,#12283F 0%,#0C1D2F 100%);border-top
   .mu-page.ak .ak-tn{min-width:88px}
 }
 </style>
+<style id="akLayout">
+/* day photos sit beside the text, cropped to a fixed frame, so no itinerary wastes space */
+.mu-page.ak .ak-stop .ak-sk{display:none!important}
+.mu-page.ak .ak-stop{padding-bottom:22px!important}
+.mu-page.ak .ak-dimg figcaption{margin-top:10px!important;font-size:11.5px!important;letter-spacing:.12em!important;line-height:1.5}
+.mu-page.ak .ak-dimg figcaption:before{width:22px!important}
+.mu-page.ak .ak-dimg .ak-fig img{object-position:50% 50%}
+.mu-page.ak .ak-dimg--l .ak-fig{width:100%!important;aspect-ratio:4/3!important}
+.mu-page.ak .ak-dimg--p .ak-fig{width:100%!important;aspect-ratio:4/5!important}
+@media(min-width:700px){
+ .mu-page.ak li.ak-day:has(>.ak-dimg--l){display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:44px;align-content:start}
+ .mu-page.ak li.ak-day:has(>.ak-dimg--l)>.ak-dhead{grid-column:1/-1}
+ .mu-page.ak li.ak-day:has(>.ak-dimg--l)>.ak-dbody{grid-column:1;grid-row:2}
+ .mu-page.ak li.ak-day:has(>.ak-dimg--l)>.ak-dimg--l{grid-column:2;grid-row:2;margin:0;align-self:start}
+ .mu-page.ak li.ak-day.has-p .ak-dbody{display:grid!important;grid-template-columns:minmax(0,1fr) 300px!important;column-gap:44px;align-items:start}
+ .mu-page.ak li.ak-day{padding-bottom:clamp(34px,4vw,48px)}
+}
+@media(max-width:699px){
+ .mu-page.ak .ak-dimg--l{margin-top:18px}
+ .mu-page.ak .ak-dimg--l .ak-fig{aspect-ratio:3/2!important}
+ .mu-page.ak li.ak-day.has-p .ak-dbody{display:block!important}
+ .mu-page.ak .ak-dimg--p{margin-top:18px}
+ .mu-page.ak .ak-dimg--p .ak-fig{width:min(100%,300px)!important}
+}
+</style>
 </head>
 <body>
 <script>/* ════ PAYMENTS — Razorpay Payment Pages ═════════════════════════════════════════════
