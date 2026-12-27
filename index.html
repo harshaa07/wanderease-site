@@ -5518,9 +5518,11 @@ function _oldShowMonth(m){
   #aboutPage .wab-pil .n{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;letter-spacing:.2em;color:var(--acc);margin-bottom:18px}
   #aboutPage .wab-pil h3{font-size:clamp(24px,2.1vw,30px);line-height:1.2;margin-bottom:12px}
   #aboutPage .wab-pil p{font-size:16px;line-height:1.85;font-weight:300;color:#3B4858}
-  @media(max-width:860px){
-    #aboutPage .wab-photo{justify-self:center;max-width:360px;margin:10px 26px 26px 0;order:-1}
+  @media(max-width:900px){
+    #aboutPage .wab-hero .wab-wrap,#aboutPage .wab-founder .wab-wrap{grid-template-columns:1fr}
+    #aboutPage .wab-photo{justify-self:start;max-width:360px;margin:6px 26px 26px 0;order:-1}
     #aboutPage .wab-fphoto{margin:0 20px 20px 0;max-width:340px}
+    #aboutPage .wab-pgrid{grid-template-columns:1fr 1fr}
   }
   @media(max-width:520px){#aboutPage .wab-pgrid{grid-template-columns:1fr}}
   </style>
