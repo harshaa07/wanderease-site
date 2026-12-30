@@ -5966,6 +5966,50 @@ Father: [Full Name], DOB: DD/MM/YYYY"></textarea><p class="vz-err" aria-live="po
       if(r.el.children.length>r.set*8) break;
     }
   }
+  /* drag / swipe: the row follows the finger or mouse 1:1, then glides and eases back into its drift */
+  function wrap(r){ if(r.w>0){ r.x=r.x%r.w; if(r.x>0) r.x-=r.w; } }
+  function paint(r){ r.el.style.transform='translate3d('+r.x.toFixed(2)+'px,0,0)'; }
+  function draggable(r){
+    var el=r.el, id=null, sx=0, sy=0, lx=0, moved=false, trail=[];
+    r.drag=false; r.vel=null;
+    el.style.touchAction='pan-y pinch-zoom';            // up/down swipes still scroll the page
+    el.style.cursor='grab';
+    el.style.userSelect=el.style.webkitUserSelect='none';
+    el.style.webkitTouchCallout='none';
+    el.addEventListener('dragstart',function(e){ e.preventDefault(); });
+    el.addEventListener('pointerdown',function(e){
+      if(id!==null||(e.pointerType==='mouse'&&e.button!==0)) return;
+      moved=Math.abs(r.vel||0)>150;                     // a tap that stops a glide should not open a card
+      id=e.pointerId; sx=lx=e.clientX; sy=e.clientY; r.drag=true; r.vel=0;
+      trail=[{x:e.clientX,t:e.timeStamp}];
+    });
+    window.addEventListener('pointermove',function(e){
+      if(e.pointerId!==id) return;
+      if(!el.hasPointerCapture(id)){
+        var dx=Math.abs(e.clientX-sx), dy=Math.abs(e.clientY-sy);
+        if(dx<6||dx<dy) return;
+        moved=true; el.setPointerCapture(id); el.style.cursor='grabbing';
+      }
+      r.x+=e.clientX-lx; lx=e.clientX; wrap(r); paint(r);
+      trail.push({x:e.clientX,t:e.timeStamp});
+      while(trail.length>2&&e.timeStamp-trail[0].t>100) trail.shift();
+    });
+    function end(e){
+      if(e.pointerId!==id) return;
+      var a=trail[0], b=trail[trail.length-1], v=0;
+      if(e.type==='pointerup'&&b.t>a.t&&e.timeStamp-b.t<80) v=(b.x-a.x)/(b.t-a.t)*1000;
+      r.vel=Math.max(-4000,Math.min(4000,v));
+      id=null; r.drag=false; el.style.cursor='grab';
+    }
+    window.addEventListener('pointerup',end);
+    window.addEventListener('pointercancel',end);
+    el.addEventListener('click',function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+    el.addEventListener('wheel',function(e){               // sideways trackpad swipe
+      if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)) return;
+      e.preventDefault(); r.x-=e.deltaX; r.vel=0; wrap(r); paint(r);
+    },{passive:false});
+  }
+  rows.forEach(draggable);
   function measure(){
     rows.forEach(function(r){
       var c=r.el.children; if(c.length<r.set*2){ r.w=0; fill(r); }
@@ -5993,11 +6037,11 @@ Father: [Full Name], DOB: DD/MM/YYYY"></textarea><p class="vz-err" aria-live="po
     if(!document.hidden && homeShown()){
       var v=speed();
       rows.forEach(function(r){
-        if(!r.vis||!r.w) return;
-        r.x+=r.dir*v*dt;
-        if(r.x<=-r.w) r.x+=r.w;
-        if(r.x>0) r.x-=r.w;
-        r.el.style.transform='translate3d('+r.x.toFixed(2)+'px,0,0)';
+        if(!r.vis||!r.w||r.drag) return;
+        var goal=r.dir*v;
+        if(r.vel===null) r.vel=goal;
+        r.vel+=(goal-r.vel)*(1-Math.exp(-dt*3));       // flick fades smoothly into the normal drift
+        r.x+=r.vel*dt; wrap(r); paint(r);
       });
     }
     requestAnimationFrame(tick);
