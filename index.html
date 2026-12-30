@@ -4703,8 +4703,13 @@ window.WE_PAGES=function(){return Array.prototype.map.call(document.querySelecto
 <script>
 // Nav scroll
 const nav=document.getElementById('mainNav');
-window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>70),{passive:true});
-var _hw=document.getElementById('homeWrap');if(_hw)_hw.addEventListener('scroll',function(){nav.classList.toggle('scrolled',_hw.scrollTop>70);},{passive:true});
+// The home page scrolls inside #homeWrap, so window.scrollY alone stays 0: always read both
+var _hw=document.getElementById('homeWrap');
+function navSync(){nav.classList.toggle('scrolled',((_hw&&_hw.scrollTop)||window.scrollY||0)>70);}
+window.addEventListener('scroll',navSync,{passive:true});
+window.addEventListener('resize',navSync,{passive:true});
+window.addEventListener('pageshow',navSync);
+if(_hw)_hw.addEventListener('scroll',navSync,{passive:true});
 
 // Dropdown menu (top-right panel)
 const dropdown=document.getElementById('navDropdown');
